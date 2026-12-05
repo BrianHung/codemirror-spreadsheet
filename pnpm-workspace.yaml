@@ -1,0 +1,13 @@
+packages:
+  - packages/*
+  - apps/*
+allowBuilds:
+  esbuild: true
+minimumReleaseAgeExclude:
+  - "@biomejs/cli-darwin-arm64@2.6.10"
+  - "@biomejs/cli-linux-x64@2.6.10"
+  - "@biomejs/cli-win32-arm64@2.6.10"
+  - "@biomejs/cli-win32-x64@2.6.10"
+  - "@brianhung/docs-ui@0.1.1"
+onlyBuiltDependencies:
+  - esbuild

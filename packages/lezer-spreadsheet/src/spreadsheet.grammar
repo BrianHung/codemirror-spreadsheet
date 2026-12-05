@@ -1,0 +1,176 @@
+// Based on the grammar of Aivaloglou, Hoepelman and Hermans, "A grammar for spreadsheet
+// formulas evaluated on two large datasets", SCAM 2015: https://doi.org/10.1109/SCAM.2015.7335408
+
+// As in Table II of the paper, every operator is left-associative, including
+// `^`, and unary minus binds tighter than `^`.
+@precedence {
+  call,
+  field @left,
+
+  parenRef,
+  parenCall,
+
+  spill @left,
+  range @left,
+  intersect @left,
+
+  prefix,
+  percent @left,
+  exp @left,
+  times @left,
+  plus @left,
+  concat @left,
+  compare @left
+}
+
+@top Formula {
+  ("=" expression? | expression | ArrayFormula | Text)?
+}
+
+ArrayFormula { "{" "=" expression "}" }
+
+expression {
+  Number | String | Boolean | Error | ArrayConstant |
+
+  reference | ReservedName |
+
+  FunctionCall | CallExpression | FieldAccess |
+
+  UnaryExpression | PercentExpression | BinaryExpression | ParenthesizedExpression
+}
+
+ParenthesizedExpression { "(" expression ")" | "(" FunctionCall !parenCall ")" }
+
+FunctionCall { (Function | UserFunction) ArgList<expression> | lambdaFunction ArgList<expression | OptionalParameter> }
+
+CallExpression { (FunctionCall | RefFunctionCall | CallExpression | FieldAccess | ParenthesizedExpression | ParenthesizedReference) !call ArgList<expression> }
+
+FieldAccess { expression !field fieldDot (FieldName | specifierOpen bracketedFieldName "]") }
+
+ArgList<argument> { "(" argument? (Separator argument?)* ")" }
+
+UnaryExpression { !prefix (ArithOp<"+" | "-"> | implicitIntersectionOp) expression }
+
+PercentExpression { expression !percent percentOp }
+
+BinaryExpression {
+  expression !exp ArithOp<"^"> expression |
+  expression !times ArithOp<"*" | "/"> expression |
+  expression !plus ArithOp<"+" | "-"> expression |
+  expression !concat ConcatOp expression |
+  expression !compare CompareOp expression
+}
+
+ArithOp<symbol> { symbol }
+
+ConcatOp { "&" }
+
+CompareOp { compareOp | "=" }
+
+reference {
+  referenceItem |
+  QualifiedReference | DynamicDataExchange |
+  RangeReference | IntersectionReference | UnionReference | SpillReference | ParenthesizedReference |
+  RefFunctionCall |
+  StructuredReference
+}
+
+referenceItem { Cell | ColumnRange | RowRange | Name | RefError }
+
+QualifiedReference { sheetPrefix (referenceItem | ReservedName | FunctionCall | RefFunctionCall | StructuredReference) }
+
+sheetPrefix {
+  (File? sheets<SheetName> | File | "'" (File? sheets<quotedSheetName> | File) "'") "!"
+}
+
+sheets<name> { name | SheetRange<name> }
+
+SheetRange<name> { name ":" name }
+
+DynamicDataExchange { File "!" DdeTopic }
+
+referenceOperand { reference | FunctionCall }
+
+RangeReference { referenceOperand !range (":" | TrimRangeOp) referenceOperand }
+
+IntersectionReference { referenceOperand !intersect intersectionOp referenceOperand }
+
+UnionReference { "(" referenceOperand (unionSeparator referenceOperand)+ ")" }
+
+SpillReference { referenceOperand !spill spillOp }
+
+ParenthesizedReference { "(" reference !parenRef ")" }
+
+RefFunctionCall { RefFunction ArgList<expression> }
+
+StructuredReference { TableName? specifierOpen tableSpecifier? "]" }
+
+tableSpecifier {
+  specialItem | ColumnName | columns |
+  thisRowShorthand (ColumnName | columns)? |
+  item<headersItem> (Separator (item<dataItem> columnsAfter? | columns))? |
+  item<dataItem> (Separator (item<totalsItem> columnsAfter? | columns))? |
+  item<allItem | totalsItem | thisRowItem> columnsAfter?
+}
+
+specialItem { allItem | dataItem | headersItem | totalsItem | thisRowItem }
+
+item<content> { "[" content "]" }
+
+columnsAfter { Separator columns }
+
+columns { item<ColumnName> | ColumnNameRange }
+
+ColumnNameRange { item<ColumnName> ":" item<ColumnName> }
+
+ArrayConstant {
+  "{" ArrayRow (arrayRowSep ArrayRow)* "}" |
+  constantArrayStart ConstantRow (arrayRowSep ConstantRow)* "}"
+}
+
+ArrayRow { expression (arrayColSep expression)* }
+
+ConstantRow[@name=ArrayRow] { arrayValue (arrayColSep arrayValue)* }
+
+arrayValue { Number | String | Boolean | Error | RefError | SignedNumber }
+
+SignedNumber[@name=UnaryExpression] { ArithOp<"+" | "-"> Number }
+
+@skip { space }
+
+
+@external tokens formulaTokens from "./tokens" {
+  Text,
+
+  Number, Boolean, Error,
+
+  Cell, ColumnRange, RowRange, RefError, Name, ReservedName,
+
+  Function, lambdaFunction[@name=Function], UserFunction, RefFunction, OptionalParameter,
+
+  SheetName, quotedSheetName[@name=SheetName], File, DdeTopic,
+
+  TableName, specifierOpen[@name="["], ColumnName, fieldDot, FieldName, bracketedFieldName[@name=FieldName],
+
+  allItem[@name=SpecialItem], dataItem[@name=SpecialItem], headersItem[@name=SpecialItem], totalsItem[@name=SpecialItem],
+  thisRowItem[@name=SpecialItem], thisRowShorthand[@name=SpecialItem],
+
+  Separator, arrayRowSep, arrayColSep, TrimRangeOp, constantArrayStart[@name="{"], percentOp[@name="%"],
+
+  intersectionOp, unionSeparator[@name=Separator], implicitIntersectionOp[@name="@"], spillOp[@name="#"]
+}
+
+@tokens {
+  space { $[ \t\n\r ]+ }
+
+  String { '"' (!["] | '""')* '"'? }
+
+  compareOp { "<" | ">" | "<=" | ">=" | "<>" }
+
+  "(" ")" "{" "}" "[" "]"
+  "=" "!" ":" "&" "'"
+}
+
+@external propSource spreadsheetHighlighting from "./highlight"
+
+@detectDelim

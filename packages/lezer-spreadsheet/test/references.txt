@@ -1,0 +1,199 @@
+# Cells: relative, absolute, mixed, lower case, the last of the sheet
+
+=SUM(A1,$A$1,$A1,A$1,a1,XFD1048576)
+
+==>
+
+Formula(FunctionCall(Function,ArgList(Cell,Separator,Cell,Separator,Cell,Separator,Cell,Separator,Cell,Separator,Cell)))
+
+# Names: with dots, a backslash or extended characters, and what only looks like a cell, a field or an R1C1 reference
+
+=SUM(my_range,\tax.rate_2024,größe,A1B,XFE1,Tax.Rate,A1.5,R1C1,RC)
+
+==>
+
+Formula(FunctionCall(Function,ArgList(Name,Separator,Name,Separator,Name,Separator,Name,Separator,Name,Separator,Name,Separator,Name,Separator,Name,Separator,Name)))
+
+# Range of three
+
+=A1:B2:C3
+
+==>
+
+Formula(RangeReference(RangeReference(Cell,Cell),Cell))
+
+# Whole columns and rows, relative and absolute
+
+=SUM(A:A,$A:$C,1:3,$1:$3)
+
+==>
+
+Formula(FunctionCall(Function,ArgList(ColumnRange,Separator,ColumnRange,Separator,RowRange,Separator,RowRange)))
+
+# What a sheet prefix takes, and sheets named with extended characters or digits
+
+=SUM(Sheet1!A:A,Sheet1!1:1,Sheet1!MyName,Sheet1!#REF!,Übersicht!A1,2024!A1)
+
+==>
+
+Formula(FunctionCall(Function,ArgList(QualifiedReference(SheetName,ColumnRange),Separator,QualifiedReference(SheetName,RowRange),Separator,QualifiedReference(SheetName,Name),Separator,QualifiedReference(SheetName,RefError),Separator,QualifiedReference(SheetName,Cell),Separator,QualifiedReference(SheetName,Cell))))
+
+# External files: by index, by name, multiple sheets, a name, quoted
+
+=SUM([1]Sheet1!A1,[Book1.xlsx]Sheet1!$A$1,[1]Sheet1:Sheet3!A1,[1]!MyName,'[1]My Sheet'!A1)
+
+==>
+
+Formula(FunctionCall(Function,ArgList(QualifiedReference(File,SheetName,Cell),Separator,QualifiedReference(File,SheetName,Cell),Separator,QualifiedReference(File,SheetRange(SheetName,SheetName),Cell),Separator,QualifiedReference(File,Name),Separator,QualifiedReference(File,SheetName,Cell))))
+
+# External files by path: a sheet, a workbook name, a URL
+
+='C:\Reports\[Book.xlsx]Q 1'!A1+'C:\Reports\Book.xlsx'!Total+'https://example.com/d/[Book.xlsx]Q1'!A1
+
+==>
+
+Formula(BinaryExpression(BinaryExpression(QualifiedReference(File,SheetName,Cell),ArithOp,QualifiedReference(File,Name)),ArithOp,QualifiedReference(File,SheetName,Cell)))
+
+# Intersection of three
+
+=SUM(A1:C3 B:B 2:2)
+
+==>
+
+Formula(FunctionCall(Function,ArgList(IntersectionReference(IntersectionReference(RangeReference(Cell,Cell),ColumnRange),RowRange))))
+
+# Whitespace around arguments and before an operator is not intersection
+
+=SUM( A1 , B2 +C3 )
+
+==>
+
+Formula(FunctionCall(Function,ArgList(Cell,Separator,BinaryExpression(Cell,ArithOp,Cell))))
+
+# Parenthesised reference as range operand
+
+=(A1):B2
+
+==>
+
+Formula(RangeReference(ParenthesizedReference(Cell),Cell))
+
+# Reference function
+
+=INDEX(A1:C3,1,2):B2
+
+==>
+
+Formula(RangeReference(RefFunctionCall(RefFunction,ArgList(RangeReference(Cell,Cell),Separator,Number,Separator,Number)),Cell))
+
+# Spilled range
+
+=SUM(Sheet1!A1#)
+
+==>
+
+Formula(FunctionCall(Function,ArgList(SpillReference(QualifiedReference(SheetName,Cell)))))
+
+# Structured reference: special items, columns and a column range, nested, with escapes, or after @
+
+=Orders[[#This Row],[Sales]]+Orders[[#Headers],[#Data],[Q1]:[Q4]]+Table1[Col'[1']]+[@[Unit Price]]+Orders[#All]+T[]
+
+==>
+
+Formula(BinaryExpression(BinaryExpression(BinaryExpression(BinaryExpression(BinaryExpression(StructuredReference(TableName,SpecialItem,Separator,ColumnName),ArithOp,StructuredReference(TableName,SpecialItem,Separator,SpecialItem,Separator,ColumnNameRange(ColumnName,ColumnName))),ArithOp,StructuredReference(TableName,ColumnName)),ArithOp,StructuredReference(SpecialItem,ColumnName)),ArithOp,StructuredReference(TableName,SpecialItem)),ArithOp,StructuredReference(TableName)))
+
+# A quoted sheet prefix has the nodes of an unquoted one
+
+='Sheet 1:Sheet 3'!A1+'[Book.xlsx]My Sheet'!A1+'It''s'!A1
+
+==>
+
+Formula(BinaryExpression(BinaryExpression(QualifiedReference(SheetRange(SheetName,SheetName),Cell),ArithOp,QualifiedReference(File,SheetName,Cell)),ArithOp,QualifiedReference(SheetName,Cell)))
+
+# Reference to a deleted sheet
+
+=#REF!A1+#REF!$B$2:C3
+
+==>
+
+Formula(BinaryExpression(QualifiedReference(SheetName,Cell),ArithOp,RangeReference(QualifiedReference(SheetName,Cell),Cell)))
+
+# Range open at one end, as in Google Sheets
+
+=SUM(A2:A)+SUM(Sheet1!$B2:D)+A:A5+A2:5
+
+==>
+
+Formula(BinaryExpression(BinaryExpression(BinaryExpression(FunctionCall(Function,ArgList(RangeReference(Cell,ColumnRange))),ArithOp,FunctionCall(Function,ArgList(RangeReference(QualifiedReference(SheetName,Cell),ColumnRange)))),ArithOp,RangeReference(ColumnRange,Cell)),ArithOp,RangeReference(Cell,RowRange)))
+
+# A name is not an open end without a cell before it
+
+=Tax:Rate+A2:IF(1,B2)
+
+==>
+
+Formula(BinaryExpression(RangeReference(Name,Name),ArithOp,RangeReference(Cell,RefFunctionCall(RefFunction,ArgList(Number,Separator,Cell)))))
+
+# Trim range operators
+
+=A1.:.B5+A1:.B5+A1.:B5+SUM(A.:.C)+1.:.3
+
+==>
+
+Formula(BinaryExpression(BinaryExpression(BinaryExpression(BinaryExpression(RangeReference(Cell,TrimRangeOp,Cell),ArithOp,RangeReference(Cell,TrimRangeOp,Cell)),ArithOp,RangeReference(Cell,TrimRangeOp,Cell)),ArithOp,FunctionCall(Function,ArgList(ColumnRange))),ArithOp,RowRange))
+
+# Reserved name behind a sheet prefix
+
+=[1]Forward!_xlnm.Print_Area
+
+==>
+
+Formula(QualifiedReference(File,SheetName,ReservedName))
+
+# Field of a data type
+
+=A2.Price+A2.[Start date]+A2#.Team+[@Company].Lead.Location
+
+==>
+
+Formula(BinaryExpression(BinaryExpression(BinaryExpression(FieldAccess(Cell,FieldName),ArithOp,FieldAccess(Cell,FieldName)),ArithOp,FieldAccess(SpillReference(Cell),FieldName)),ArithOp,FieldAccess(FieldAccess(StructuredReference(SpecialItem,ColumnName),FieldName),FieldName)))
+
+# Dynamic data exchange link
+
+=[1]!'topic'
+
+==>
+
+Formula(DynamicDataExchange(File,DdeTopic))
+
+# Any function call as a range, intersection or union operand
+
+=SUM((MYUDF(1):A1,A1 MYUDF(1)))
+
+==>
+
+Formula(FunctionCall(Function,ArgList(UnionReference(RangeReference(FunctionCall(Function,ArgList(Number)),Cell),Separator,IntersectionReference(Cell,FunctionCall(Function,ArgList(Number)))))))
+
+# Table of another workbook or sheet
+
+=Book.xlsx!Orders[Sales]+[1]!Orders[#All]
+
+==>
+
+Formula(BinaryExpression(QualifiedReference(SheetName,StructuredReference(TableName,ColumnName)),ArithOp,QualifiedReference(File,StructuredReference(TableName,SpecialItem))))
+
+# A space before the bracket of a function
+
+=IF (A1,1,2)+SUM (B:B)
+
+==>
+
+Formula(BinaryExpression(RefFunctionCall(RefFunction,ArgList(Cell,Separator,Number,Separator,Number)),ArithOp,FunctionCall(Function,ArgList(ColumnRange))))
+
+# A sheet range whose first sheet reads as a column
+
+=A:Sheet1!A1
+
+==>
+
+Formula(QualifiedReference(SheetRange(SheetName,SheetName),Cell))

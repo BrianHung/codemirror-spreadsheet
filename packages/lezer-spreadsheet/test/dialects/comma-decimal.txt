@@ -1,0 +1,23 @@
+# Decimal comma, semicolon between arguments
+
+=SUM(1,5;,5)
+
+==>
+
+Formula(FunctionCall(Function,ArgList(Number,Separator,Number)))
+
+# Union with semicolon
+
+=SUM((A1;B2))
+
+==>
+
+Formula(FunctionCall(Function,ArgList(UnionReference(Cell,Separator,Cell))))
+
+# The backslash between array values ends a word
+
+={TRUE\FALSE; A1:A3\B1:B3}
+
+==>
+
+Formula(ArrayConstant(ArrayRow(Boolean,Boolean),ArrayRow(RangeReference(Cell,Cell),RangeReference(Cell,Cell))))

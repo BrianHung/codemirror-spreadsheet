@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "types": ["node", "mdx"],
+    "plugins": [{ "name": "next" }],
+    "paths": {
+      "codemirror-spreadsheet": ["../../packages/codemirror-spreadsheet/src/index.ts"],
+      "lezer-spreadsheet": ["../../packages/lezer-spreadsheet/src/index.ts"],
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": ["next-env.d.ts", "src", "content", "e2e", "scripts", "*.ts", ".next/types/**/*.ts"]
+}

@@ -1,0 +1,79 @@
+---
+title: Examples
+description: The editor as the formula bar of a sheet. The grid is Glide Data Grid; a calculation engine supplies the function list and computes the cells.
+---
+
+import { EngineDemo } from "./demo";
+
+## HyperFormula
+
+HyperFormula reports the functions it registers. Each commit goes to `setCellContents`.
+
+<EngineDemo engine="hyperformula" />
+
+```ts title="hyperformula.ts"
+import { HyperFormula } from "hyperformula";
+import { closedFormula, functionsFromNames, spreadsheet } from "codemirror-spreadsheet";
+import docs from "./demo.json";
+
+const engine = HyperFormula.buildFromArray(data, { licenseKey: "gpl-v3" });
+
+spreadsheet({
+  functions: functionsFromNames(HyperFormula.getRegisteredFunctionNames("enGB"), docs),
+  origin: () => active,
+  pointing: {
+    mode: "ready",
+    rows: ROWS,
+    columns: COLUMNS,
+    commit(view, direction) {
+      engine.setCellContents({ sheet: 0, row: active.row, col: active.column }, closedFormula(view.state));
+      select({ row: active.row + direction.rows, column: active.column + direction.columns });
+      return true;
+    },
+    cancel() {
+      select(active);
+      return true;
+    },
+  },
+});
+
+const value = engine.getCellValue({ sheet: 0, row, col });
+```
+
+## IronCalc
+
+IronCalc runs as WebAssembly. It does not list its functions, so the example keeps the names in a JSON file.
+
+<EngineDemo engine="ironcalc" />
+
+```ts title="ironcalc.ts"
+import init, { Model } from "@ironcalc/wasm";
+import { closedFormula, functionsFromNames, spreadsheet } from "codemirror-spreadsheet";
+import docs from "./demo.json";
+import names from "./ironcalc-names.json";
+
+await init();
+const model = new Model("Workbook", "en", "UTC", "en");
+
+spreadsheet({
+  functions: functionsFromNames(names, docs),
+  origin: () => active,
+  pointing: {
+    mode: "ready",
+    rows: ROWS,
+    columns: COLUMNS,
+    commit(view, direction) {
+      model.setUserInput(0, active.row + 1, active.column + 1, closedFormula(view.state));
+      model.evaluate();
+      select({ row: active.row + direction.rows, column: active.column + direction.columns });
+      return true;
+    },
+    cancel() {
+      select(active);
+      return true;
+    },
+  },
+});
+
+const value = model.getFormattedCellValue(0, row + 1, column + 1);
+```

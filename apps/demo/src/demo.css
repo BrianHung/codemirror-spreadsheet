@@ -1,0 +1,312 @@
+:root {
+  /* `bgHeader` of the grid's theme, which needs hex. */
+  --grid-header: #fafafa;
+  /* Syntax colors, shared by the editor and the syntax tree. */
+  --tok-number: #d5a910;
+  --tok-string: #199f43;
+  --tok-bool: #d32a61;
+  --tok-error: #c92a2a;
+  --tok-function: #a631be;
+  --tok-sheet: #d47628;
+  --tok-table: #d47628;
+  --tok-operator: #08c0ef;
+  --tok-punct: #636363;
+}
+.dark {
+  --grid-header: #101010;
+  --tok-number: #ffd452;
+  --tok-string: #5ecc71;
+  --tok-bool: #ff678d;
+  --tok-error: #ff8787;
+  --tok-function: #d568ea;
+  --tok-sheet: #ffa359;
+  --tok-table: #ffa359;
+}
+
+.fx {
+  /* The row numbers' column, so the editor starts where column A does. */
+  width: var(--marker-width);
+  flex: none;
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  background: var(--grid-header);
+  border-radius: 7px 0 0 7px;
+  font:
+    italic 14px / 1 Georgia,
+    serif;
+  color: var(--muted-foreground);
+  user-select: none;
+}
+.cm-editor {
+  font-size: 14px;
+  background: transparent;
+}
+.cm-editor.cm-focused {
+  outline: none;
+}
+.cm-editor .cm-content {
+  font-family: var(--font-mono);
+  padding: 9px 0;
+  caret-color: var(--foreground);
+}
+.cm-editor .cm-line {
+  padding: 0 var(--cell-padding);
+}
+/* iOS zooms the page when a focused field's text is under 16px. */
+@media (pointer: coarse) {
+  .cm-editor {
+    font-size: 16px;
+  }
+}
+.cm-editor .cm-cursor {
+  border-left-color: var(--foreground);
+}
+.cm-editor .cm-tooltip {
+  background: var(--background);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px oklch(0% 0 0 / 0.12);
+  overflow: hidden;
+  font-size: 13px;
+}
+.cm-editor .cm-tooltip-autocomplete ul li[aria-selected] {
+  background: var(--accent);
+  color: var(--foreground);
+}
+.cm-editor .cm-completionInfo {
+  padding: 8px 10px;
+  max-width: 280px;
+}
+
+/* The list and the hint as Google Sheets and Excel draw them, measured in each. Light theme only. */
+:root:not(.dark) .cm-editor.look-googleSheets .cm-tooltip {
+  border: none;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px 1px rgb(0 0 0 / 0.15);
+  background: #fff;
+  color: #1f1f1f;
+}
+:root:not(.dark) .cm-editor.look-googleSheets .cm-tooltip-autocomplete::after {
+  content: "Tab to accept. ↑↓ to navigate";
+  display: block;
+  padding: 6px 10px;
+  border-top: 1px solid #e1e3e1;
+  font:
+    12px / 16px Roboto,
+    sans-serif;
+  color: #5e5e5e;
+}
+:root:not(.dark) .cm-editor.look-googleSheets .cm-tooltip-autocomplete ul {
+  width: 340px;
+  max-width: none;
+  font:
+    14px / 22px Inconsolata,
+    ui-monospace,
+    monospace;
+}
+:root:not(.dark) .cm-editor.look-googleSheets .cm-tooltip-autocomplete ul li {
+  padding: 3px 10px 2px;
+  line-height: 22px;
+}
+:root:not(.dark) .cm-editor.look-googleSheets .cm-completionMatchedText,
+:root:not(.dark) .cm-editor.look-excel .cm-completionMatchedText {
+  text-decoration: none;
+}
+:root:not(.dark) .cm-editor.look-googleSheets .cm-tooltip-autocomplete ul li[aria-selected] {
+  background: #f2f2f2;
+  color: #1f1f1f;
+}
+:root:not(.dark) .cm-editor.look-googleSheets .cm-completionIcon {
+  display: none;
+}
+:root:not(.dark) .cm-editor.look-googleSheets .cm-completionDetail,
+:root:not(.dark) .cm-editor.look-googleSheets .cm-completionInfo {
+  font:
+    12px / 22px Roboto,
+    sans-serif;
+  font-style: normal;
+  color: #5e5e5e;
+}
+:root:not(.dark) .cm-editor.look-googleSheets .cm-spreadsheet-hint {
+  width: 340px;
+  padding: 0;
+}
+:root:not(.dark) .cm-editor.look-googleSheets .cm-spreadsheet-hint-signature {
+  padding: 6px 4px 6px 12px;
+  background: #e7f8ed;
+  font:
+    700 13px / 22px Inconsolata,
+    ui-monospace,
+    monospace;
+  color: #188038;
+}
+:root:not(.dark) .cm-editor.look-googleSheets .cm-spreadsheet-hint-param {
+  opacity: 1;
+}
+:root:not(.dark) .cm-editor.look-googleSheets .cm-spreadsheet-hint-active {
+  padding: 0 3px;
+  border-radius: 3px;
+  background: #188038;
+  color: #fff;
+  text-decoration: none;
+}
+:root:not(.dark) .cm-editor.look-googleSheets .cm-spreadsheet-hint-description,
+:root:not(.dark) .cm-editor.look-googleSheets .cm-spreadsheet-hint-help {
+  margin: 6px 12px;
+  font:
+    12px / 16px Roboto,
+    sans-serif;
+}
+
+:root:not(.dark) .cm-editor.look-excel .cm-tooltip {
+  border: none;
+  border-radius: 8px;
+  box-shadow:
+    0 0 2px rgb(0 0 0 / 0.12),
+    0 4px 8px rgb(0 0 0 / 0.14);
+  background: #fff;
+  color: #242424;
+  font:
+    12px / 16px "Segoe UI",
+    system-ui,
+    sans-serif;
+}
+:root:not(.dark) .cm-editor.look-excel .cm-tooltip-autocomplete ul {
+  width: 208px;
+  min-width: 0;
+  padding: 3px;
+  font: inherit;
+}
+:root:not(.dark) .cm-editor.look-excel .cm-tooltip-autocomplete ul li {
+  padding: 2px 6px;
+  border-radius: 4px;
+  line-height: 16px;
+}
+:root:not(.dark) .cm-editor.look-excel .cm-tooltip-autocomplete ul li[aria-selected] {
+  background: #ebebeb;
+  color: #242424;
+}
+:root:not(.dark) .cm-editor.look-excel .cm-completionIcon {
+  width: 1.4em;
+  opacity: 0.8;
+  font:
+    italic 12px / 16px Georgia,
+    serif;
+}
+:root:not(.dark) .cm-editor.look-excel .cm-completionIcon::after {
+  content: "fx";
+}
+:root:not(.dark) .cm-editor.look-excel .cm-completionDetail {
+  display: none;
+}
+:root:not(.dark) .cm-editor.look-excel .cm-completionInfo {
+  font-size: 11px;
+  color: #616161;
+}
+:root:not(.dark) .cm-editor.look-excel .cm-spreadsheet-hint {
+  padding: 8px 12px;
+}
+:root:not(.dark) .cm-editor.look-excel .cm-spreadsheet-hint-signature {
+  font: inherit;
+}
+:root:not(.dark) .cm-editor.look-excel .cm-spreadsheet-hint-param {
+  opacity: 1;
+}
+:root:not(.dark) .cm-editor.look-excel .cm-spreadsheet-hint-active {
+  color: #107c41;
+  text-decoration: none;
+}
+
+.mode {
+  margin: 0 10px;
+  font: 600 10px / 1 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
+.mode[data-mode="enter"] {
+  background: oklch(93% 0.05 150);
+  color: oklch(40% 0.12 150);
+}
+.mode[data-mode="point"] {
+  background: oklch(93% 0.05 250);
+  color: oklch(45% 0.16 255);
+}
+.mode[data-mode="edit"] {
+  background: oklch(94% 0.07 85);
+  color: oklch(45% 0.11 70);
+}
+.dark .mode[data-mode="enter"] {
+  background: oklch(32% 0.06 150);
+  color: oklch(85% 0.1 150);
+}
+.dark .mode[data-mode="point"] {
+  background: oklch(32% 0.08 255);
+  color: oklch(85% 0.08 250);
+}
+.dark .mode[data-mode="edit"] {
+  background: oklch(34% 0.06 70);
+  color: oklch(88% 0.09 85);
+}
+
+.tree div {
+  border-radius: 4px;
+  padding: 0 4px;
+  white-space: pre;
+}
+.tree div:hover {
+  background: var(--accent);
+}
+.tree .node {
+  color: var(--muted-foreground);
+}
+.tree .text {
+  margin-left: 12px;
+}
+.tree .error {
+  color: var(--tok-error);
+  font-weight: 600;
+}
+.cm-editor .tree-hover {
+  background: color-mix(in oklch, var(--ring) 35%, transparent);
+  border-radius: 3px;
+}
+
+/* Token colors: the editor's highlight style and the tree use the same classes. */
+.tok-number {
+  color: var(--tok-number);
+}
+.tok-string {
+  color: var(--tok-string);
+}
+.tok-bool {
+  color: var(--tok-bool);
+}
+.tok-error {
+  color: var(--tok-error);
+}
+.tok-function {
+  color: var(--tok-function);
+  font-weight: 500;
+}
+/* A function that is not one of the engine's own. */
+.tok-user-function {
+  font-style: italic;
+}
+.tok-sheet {
+  color: var(--tok-sheet);
+}
+.tok-table {
+  color: var(--tok-table);
+}
+.tok-operator {
+  color: var(--tok-operator);
+}
+.tok-punct {
+  color: var(--tok-punct);
+}

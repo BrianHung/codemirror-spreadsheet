@@ -1,0 +1,65 @@
+{
+  "name": "lezer-spreadsheet",
+  "version": "0.1.0-alpha.1",
+  "description": "Lezer grammar for Excel and Google Sheets formulas",
+  "keywords": [
+    "lezer",
+    "grammar",
+    "parser",
+    "spreadsheet",
+    "excel",
+    "formula",
+    "google-sheets"
+  ],
+  "license": "MIT",
+  "author": "Brian Hung",
+  "homepage": "https://codemirror-spreadsheet.brianhung.me",
+  "bugs": "https://github.com/BrianHung/codemirror-spreadsheet/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BrianHung/codemirror-spreadsheet.git",
+    "directory": "packages/lezer-spreadsheet"
+  },
+  "type": "module",
+  "main": "dist/index.cjs",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "grammar": "lezer-generator src/spreadsheet.grammar -o src/parser.js && node scripts/annotate-parser.mjs",
+    "build": "pnpm grammar && tsup src/index.ts --format esm,cjs --dts --sourcemap --clean",
+    "pretest": "pnpm grammar",
+    "test": "vitest run",
+    "prepack": "pnpm build",
+    "typecheck": "pnpm grammar && tsc -p ."
+  },
+  "dependencies": {
+    "@lezer/common": "^1.5.0",
+    "@lezer/highlight": "^1.2.0",
+    "@lezer/lr": "^1.4.6"
+  },
+  "devDependencies": {
+    "@lezer/generator": "^1.8.0",
+    "@types/node": "^24.0.0",
+    "tsup": "^8.5.0",
+    "tsx": "^4.23.15",
+    "vitest": "^4.0.0"
+  }
+}

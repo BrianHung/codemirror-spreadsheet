@@ -1,0 +1,55 @@
+# Multiplication binds tighter than addition
+
+=1+2*3
+
+==>
+
+Formula(BinaryExpression(Number,ArithOp,BinaryExpression(Number,ArithOp,Number)))
+
+# Exponent is left-associative
+
+=2^3^4
+
+==>
+
+Formula(BinaryExpression(BinaryExpression(Number,ArithOp,Number),ArithOp,Number))
+
+# Unary minus binds tighter than exponent
+
+=-2^2
+
+==>
+
+Formula(BinaryExpression(UnaryExpression(ArithOp,Number),ArithOp,Number))
+
+# Unary minus binds tighter than percent
+
+=-5%
+
+==>
+
+Formula(PercentExpression(UnaryExpression(ArithOp,Number)))
+
+# Comparison binds loosest, then concatenation
+
+=1+2&"a"<=3
+
+==>
+
+Formula(BinaryExpression(BinaryExpression(BinaryExpression(Number,ArithOp,Number),ConcatOp,String),CompareOp,Number))
+
+# All comparison operators, = among them
+
+=(1<2)+(1>2)+(1<=2)+(1>=2)+(1<>2)+(1=2)
+
+==>
+
+Formula(BinaryExpression(BinaryExpression(BinaryExpression(BinaryExpression(BinaryExpression(ParenthesizedExpression(BinaryExpression(Number,CompareOp,Number)),ArithOp,ParenthesizedExpression(BinaryExpression(Number,CompareOp,Number))),ArithOp,ParenthesizedExpression(BinaryExpression(Number,CompareOp,Number))),ArithOp,ParenthesizedExpression(BinaryExpression(Number,CompareOp,Number))),ArithOp,ParenthesizedExpression(BinaryExpression(Number,CompareOp,Number))),ArithOp,ParenthesizedExpression(BinaryExpression(Number,CompareOp,Number))))
+
+# Unary minus and implicit intersection apply to a whole range
+
+=-A1:B2+@A1:A10
+
+==>
+
+Formula(BinaryExpression(UnaryExpression(ArithOp,RangeReference(Cell,Cell)),ArithOp,UnaryExpression(RangeReference(Cell,Cell))))

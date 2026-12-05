@@ -1,0 +1,494 @@
+{
+  "points after =": {
+    "text": "=C6",
+    "anchor": 3,
+    "head": 3,
+    "cell": "C5"
+  },
+  "points after an operator": {
+    "text": "=1+C6",
+    "anchor": 5,
+    "head": 5,
+    "cell": "C5"
+  },
+  "points after (": {
+    "text": "=SUM(C6",
+    "anchor": 7,
+    "head": 7,
+    "cell": "C5"
+  },
+  "points after a separator": {
+    "text": "=SUM(A1,C6",
+    "anchor": 10,
+    "head": 10,
+    "cell": "C5"
+  },
+  "points after a bare (": {
+    "text": "=(C6",
+    "anchor": 4,
+    "head": 4,
+    "cell": "C5"
+  },
+  "points after a unary minus": {
+    "text": "=-C6",
+    "anchor": 4,
+    "head": 4,
+    "cell": "C5"
+  },
+  "points after &": {
+    "text": "=A1&C6",
+    "anchor": 6,
+    "head": 6,
+    "cell": "C5"
+  },
+  "points after a space after an operator": {
+    "text": "=1+ C6",
+    "anchor": 6,
+    "head": 6,
+    "cell": "C5"
+  },
+  "points after a comma in an array": {
+    "text": "={1,C6",
+    "anchor": 6,
+    "head": 6,
+    "cell": "C5"
+  },
+  "after a range colon": {
+    "text": "=A1:",
+    "anchor": 4,
+    "head": 4,
+    "cell": "C5"
+  },
+  "after a number": {
+    "text": "=1",
+    "anchor": 2,
+    "head": 2,
+    "cell": "C5"
+  },
+  "after a typed reference": {
+    "text": "=A1",
+    "anchor": 3,
+    "head": 3,
+    "cell": "C5"
+  },
+  "after a string": {
+    "text": "=\"a\"",
+    "anchor": 4,
+    "head": 4,
+    "cell": "C5"
+  },
+  "after a closed call": {
+    "text": "=SUM(1)",
+    "anchor": 7,
+    "head": 7,
+    "cell": "C5"
+  },
+  "after a space after an operand": {
+    "text": "=SUM(1 ",
+    "anchor": 7,
+    "head": 7,
+    "cell": "C5"
+  },
+  "text, then an arrow": {
+    "stored": "abc",
+    "cell": "D5"
+  },
+  "moves the pointer": {
+    "text": "=D7",
+    "anchor": 3,
+    "head": 3,
+    "cell": "C5"
+  },
+  "extends the pointer": {
+    "text": "=C6:D7",
+    "anchor": 6,
+    "head": 6,
+    "cell": "C5"
+  },
+  "an arrow after extending": {
+    "text": "=C7",
+    "anchor": 3,
+    "head": 3,
+    "cell": "C5"
+  },
+  "stops at the top": {
+    "text": "=C1",
+    "anchor": 3,
+    "head": 3,
+    "cell": "C5"
+  },
+  "stops at the left": {
+    "text": "=A5",
+    "anchor": 3,
+    "head": 3,
+    "cell": "C5"
+  },
+  "points again after an operator": {
+    "text": "=C6+C6",
+    "anchor": 6,
+    "head": 6,
+    "cell": "C5"
+  },
+  "backspace after pointing": {
+    "text": "=C",
+    "anchor": 2,
+    "head": 2,
+    "cell": "C5"
+  },
+  "F4 once after pointing": {
+    "text": "=$C$6",
+    "anchor": 5,
+    "head": 5,
+    "cell": "C5"
+  },
+  "F4 twice after pointing": {
+    "text": "=C$6",
+    "anchor": 4,
+    "head": 4,
+    "cell": "C5"
+  },
+  "F4 three times after pointing": {
+    "text": "=$C6",
+    "anchor": 4,
+    "head": 4,
+    "cell": "C5"
+  },
+  "F4 four times after pointing": {
+    "text": "=C6",
+    "anchor": 3,
+    "head": 3,
+    "cell": "C5"
+  },
+  "moving after F4": {
+    "text": "=$C$7",
+    "anchor": 5,
+    "head": 5,
+    "cell": "C5"
+  },
+  "F4 on a pointed range": {
+    "text": "=$C$6:$C$7",
+    "anchor": 10,
+    "head": 10,
+    "cell": "C5"
+  },
+  "Home while pointing": {
+    "text": "=C6",
+    "anchor": 3,
+    "head": 3,
+    "cell": "C5"
+  },
+  "Shift-Home while pointing": {
+    "text": "=C6",
+    "anchor": 3,
+    "head": 3,
+    "cell": "C5"
+  },
+  "End while pointing": {
+    "text": "=C6",
+    "anchor": 3,
+    "head": 3,
+    "cell": "C5"
+  },
+  "F2 while pointing, then an arrow": {
+    "text": "=C6",
+    "anchor": 2,
+    "head": 2,
+    "cell": "C5"
+  },
+  "F2 twice while pointing, then an arrow": {
+    "text": "=C7",
+    "anchor": 3,
+    "head": 3,
+    "cell": "C5"
+  },
+  "after a closing parenthesis": {
+    "text": "=SUM(C6)",
+    "anchor": 8,
+    "head": 8,
+    "cell": "C5"
+  },
+  "F4 on a typed cell": {
+    "text": "=$A$1",
+    "anchor": 5,
+    "head": 5,
+    "cell": "C5"
+  },
+  "F4 twice on a typed cell": {
+    "text": "=A$1",
+    "anchor": 4,
+    "head": 4,
+    "cell": "C5"
+  },
+  "F4 on a typed range": {
+    "text": "=$A$1:$B$2",
+    "anchor": 10,
+    "head": 10,
+    "cell": "C5"
+  },
+  "F4 on a mixed range": {
+    "text": "=A1:$B2",
+    "anchor": 7,
+    "head": 7,
+    "cell": "C5"
+  },
+  "F4 on whole columns": {
+    "text": "=$A:$B",
+    "anchor": 6,
+    "head": 6,
+    "cell": "C5"
+  },
+  "F4 on whole rows": {
+    "text": "=$1:$2",
+    "anchor": 6,
+    "head": 6,
+    "cell": "C5"
+  },
+  "F4 on a sheet's cell": {
+    "text": "=Sheet1!$A$1",
+    "anchor": 12,
+    "head": 12,
+    "cell": "C5"
+  },
+  "F4 with the caret after an operator": {
+    "text": "=A1+",
+    "anchor": 4,
+    "head": 4,
+    "cell": "C5"
+  },
+  "F4 in edit mode on the first of two": {
+    "text": "=A1+$A$2",
+    "anchor": 8,
+    "head": 8,
+    "cell": "C5"
+  },
+  "Enter commits and moves down": {
+    "stored": "=1",
+    "cell": "C6"
+  },
+  "Shift-Enter commits and moves up": {
+    "stored": "=1",
+    "cell": "C4"
+  },
+  "Tab commits and moves right": {
+    "stored": "=1",
+    "cell": "D5"
+  },
+  "Shift-Tab commits and moves left": {
+    "stored": "=1",
+    "cell": "B5"
+  },
+  "Tab, Tab, Enter returns to the first column": {
+    "stored": "=1",
+    "cell": "C6"
+  },
+  "Escape cancels": {
+    "stored": "",
+    "cell": "C5"
+  },
+  "Enter closes a call": {
+    "stored": "=SUM(A1)",
+    "cell": "C6"
+  },
+  "Enter closes a string and calls": {
+    "stored": "=IF(A1,\"x\")",
+    "cell": "C6"
+  },
+  "Enter closes an array": {
+    "stored": "={1,2",
+    "cell": "C6"
+  },
+  "Enter closes nested parentheses": {
+    "stored": "=SUM((1))",
+    "cell": "C6"
+  },
+  "Enter after pointing": {
+    "stored": "=SUM(C6)",
+    "cell": "C6"
+  },
+  "Enter after an operator": {
+    "text": "=1+",
+    "anchor": 3,
+    "head": 3,
+    "cell": "C5"
+  },
+  "Tab accepts a function": {
+    "text": "=SUM(",
+    "anchor": 5,
+    "head": 5,
+    "cell": "C5"
+  },
+  "Enter with the function list open": {
+    "text": "=SUM(",
+    "anchor": 5,
+    "head": 5,
+    "cell": "C5"
+  },
+  "an arrow with the function list open": {
+    "text": "=SU",
+    "anchor": 3,
+    "head": 3,
+    "cell": "C5"
+  },
+  "edit mode moves the caret": {
+    "text": "=A1+1",
+    "anchor": 5,
+    "head": 5,
+    "cell": "C5"
+  },
+  "F2 after an operator, then an arrow": {
+    "text": "=1+",
+    "anchor": 2,
+    "head": 2,
+    "cell": "C5"
+  },
+  "F2 after a number, then an arrow": {
+    "text": "=1",
+    "anchor": 2,
+    "head": 2,
+    "cell": "C5"
+  },
+  "typing after F2 points again": {
+    "text": "=1+C6",
+    "anchor": 5,
+    "head": 5,
+    "cell": "C5"
+  },
+  "edit mode Home": {
+    "text": "=A1+1",
+    "anchor": 0,
+    "head": 0,
+    "cell": "C5"
+  },
+  "Home in enter mode": {
+    "text": "=1+",
+    "anchor": 0,
+    "head": 0,
+    "cell": "C5"
+  },
+  "End in enter mode": {
+    "text": "=1+",
+    "anchor": 3,
+    "head": 3,
+    "cell": "C5"
+  },
+  "Shift-arrow after =": {
+    "text": "=C5:C6",
+    "anchor": 6,
+    "head": 6,
+    "cell": "C5"
+  },
+  "Home after =": {
+    "text": "=",
+    "anchor": 0,
+    "head": 0,
+    "cell": "C5"
+  },
+  "Shift-Space after =": {
+    "text": "= ",
+    "anchor": 2,
+    "head": 2,
+    "cell": "C5"
+  },
+  "an arrow after extending upward": {
+    "text": "=C7",
+    "anchor": 3,
+    "head": 3,
+    "cell": "C5"
+  },
+  "Ctrl-Home while pointing": {
+    "text": "=C6",
+    "anchor": 3,
+    "head": 3,
+    "cell": "C5"
+  },
+  "Shift-Space while pointing": {
+    "text": "=C6 ",
+    "anchor": 4,
+    "head": 4,
+    "cell": "C5"
+  },
+  "Ctrl-Space while pointing": {
+    "text": "=C6",
+    "anchor": 3,
+    "head": 3,
+    "cell": "C5"
+  },
+  "End, then an arrow, while pointing": {
+    "text": "=C5",
+    "anchor": 3,
+    "head": 3,
+    "cell": "C5"
+  },
+  "Home on a pointed range": {
+    "text": "=C6:C7",
+    "anchor": 6,
+    "head": 6,
+    "cell": "C5"
+  },
+  "Shift-Space after F4": {
+    "text": "=$C$6 ",
+    "anchor": 6,
+    "head": 6,
+    "cell": "C5"
+  },
+  "Shift-arrow after F4": {
+    "text": "=$C$6:$C$7",
+    "anchor": 10,
+    "head": 10,
+    "cell": "C5"
+  },
+  "Ctrl-Space after F4": {
+    "text": "=$C$6",
+    "anchor": 5,
+    "head": 5,
+    "cell": "C5"
+  },
+  "F2 on a typed reference, then an arrow": {
+    "text": "=A1",
+    "anchor": 3,
+    "head": 3,
+    "cell": "C5"
+  },
+  "an operator typed after F2": {
+    "text": "=A1+A1",
+    "anchor": 6,
+    "head": 6,
+    "cell": "C5"
+  },
+  "arrows after a closing parenthesis": {
+    "text": "=(1)",
+    "anchor": 1,
+    "head": 1,
+    "cell": "C5"
+  },
+  "arrows into empty parentheses": {
+    "text": "=SUM()",
+    "anchor": 4,
+    "head": 4,
+    "cell": "C5"
+  },
+  "left after a number": {
+    "text": "=1",
+    "anchor": 1,
+    "head": 1,
+    "cell": "C5"
+  },
+  "left twice after a number": {
+    "text": "=1",
+    "anchor": 0,
+    "head": 0,
+    "cell": "C5"
+  },
+  "F2 twice after a number, then left": {
+    "text": "=1",
+    "anchor": 1,
+    "head": 1,
+    "cell": "C5"
+  },
+  "Ctrl-Enter": {
+    "text": "=1\n",
+    "anchor": 3,
+    "head": 3,
+    "cell": "C5"
+  }
+}

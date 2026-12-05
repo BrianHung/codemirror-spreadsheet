@@ -1,0 +1,39 @@
+# Numbers
+
+=SUM(42,1.5,.5,1.,1.5e10,2E-3)
+
+==>
+
+Formula(FunctionCall(Function,ArgList(Number,Separator,Number,Separator,Number,Separator,Number,Separator,Number,Separator,Number)))
+
+# Error literals
+
+=IFERROR(#DIV/0!,#N/A)
+
+==>
+
+Formula(FunctionCall(Function,ArgList(Error,Separator,Error)))
+
+# Array constant with mixed values
+
+={"a",TRUE,#N/A,-1,+2,#REF!}
+
+==>
+
+Formula(ArrayConstant(ArrayRow(String,Boolean,Error,UnaryExpression(ArithOp,Number),UnaryExpression(ArithOp,Number),RefError)))
+
+# Array formula
+
+{=SUM(A1:A3*10)}
+
+==>
+
+Formula(ArrayFormula(FunctionCall(Function,ArgList(BinaryExpression(RangeReference(Cell,Cell),ArithOp,Number)))))
+
+# Array of formulas, as in Google Sheets
+
+={A1:A3;B1:B3,SUM(C:C,1)}
+
+==>
+
+Formula(ArrayConstant(ArrayRow(RangeReference(Cell,Cell)),ArrayRow(RangeReference(Cell,Cell),FunctionCall(Function,ArgList(ColumnRange,Separator,Number)))))

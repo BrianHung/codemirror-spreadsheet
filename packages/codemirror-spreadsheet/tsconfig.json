@@ -1,0 +1,6 @@
+{
+  "extends": "../../tsconfig.base.json",
+  // The grammar package's source, so that nothing has to be built first.
+  "compilerOptions": { "paths": { "lezer-spreadsheet": ["../lezer-spreadsheet/src/index.ts"] } },
+  "include": ["src", "test"]
+}

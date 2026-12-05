@@ -1,0 +1,72 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "version: open the Version packages PR. publish: publish main to npm."
+        type: choice
+        options: [version, publish]
+        default: version
+
+run-name: Release (${{ inputs.mode }})
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  version:
+    if: inputs.mode == 'version'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      # The docs site's @brianhung/docs-ui is on GitHub Packages
+      - run: echo "//npm.pkg.github.com/:_authToken=$GITHUB_PACKAGES_TOKEN" >> "${NPM_CONFIG_USERCONFIG:-$HOME/.npmrc}"
+        env:
+          GITHUB_PACKAGES_TOKEN: ${{ secrets.GITHUB_PACKAGES_TOKEN }}
+      - run: pnpm install --frozen-lockfile
+      - uses: changesets/action/version@v2
+        with:
+          script: pnpm version-packages
+          pr-title: Version packages
+          commit-message: Version packages
+
+  publish:
+    if: inputs.mode == 'publish' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      actions: read
+      contents: write
+      id-token: write
+    steps:
+      - name: CI passed on this commit
+        run: test "$(gh run list -R "$GITHUB_REPOSITORY" -w ci.yml -c "$GITHUB_SHA" -s success -L 1 --json databaseId -q length)" = 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm, registry-url: "https://registry.npmjs.org" }
+      # Trusted publishing needs npm 11.5.1 or later
+      - run: npm install -g npm@latest
+      # The docs site's @brianhung/docs-ui is on GitHub Packages
+      - run: echo "//npm.pkg.github.com/:_authToken=$GITHUB_PACKAGES_TOKEN" >> "${NPM_CONFIG_USERCONFIG:-$HOME/.npmrc}"
+        env:
+          GITHUB_PACKAGES_TOKEN: ${{ secrets.GITHUB_PACKAGES_TOKEN }}
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm lint:packages
+      - run: pnpm changeset publish
+      # `changeset publish` tags the release locally.
+      - run: git push --follow-tags

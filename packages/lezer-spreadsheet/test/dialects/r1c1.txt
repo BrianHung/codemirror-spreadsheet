@@ -1,0 +1,39 @@
+# Absolute, relative and own-row cells
+
+=R1C1+R[1]C[-1]+RC+R[-2]C3
+
+==>
+
+Formula(BinaryExpression(BinaryExpression(BinaryExpression(Cell,ArithOp,Cell),ArithOp,Cell),ArithOp,Cell))
+
+# Range, whole rows and whole columns
+
+=SUM(R1C1:R2C2,R2,R[1]:R[3],C2:C4,C)
+
+==>
+
+Formula(FunctionCall(Function,ArgList(RangeReference(Cell,Cell),Separator,RowRange,Separator,RowRange,Separator,ColumnRange,Separator,ColumnRange)))
+
+# Sheet reference
+
+=Sheet2!R1C1
+
+==>
+
+Formula(QualifiedReference(SheetName,Cell))
+
+# A1 references, words that start with R or C, and references outside the sheet are names
+
+=Rate+C3PO+R(1)+A1+R0C0+R1C16385
+
+==>
+
+Formula(BinaryExpression(BinaryExpression(BinaryExpression(BinaryExpression(BinaryExpression(Name,ArithOp,Name),ArithOp,FunctionCall(Function,ArgList(Number))),ArithOp,Name),ArithOp,Name),ArithOp,Name))
+
+# Fields and trim ranges
+
+=RC[-1].Price+R1C1.:.R2C2
+
+==>
+
+Formula(BinaryExpression(FieldAccess(Cell,FieldName),ArithOp,RangeReference(Cell,TrimRangeOp,Cell)))

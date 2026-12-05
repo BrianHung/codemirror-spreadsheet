@@ -1,0 +1,67 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "files": {
+    "includes": ["**", "!**/pnpm-lock.yaml", "!apps/demo/src/demo.json", "!apps/demo/src/examples/ironcalc-names.json"]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 140
+  },
+  "javascript": {
+    "formatter": { "quoteStyle": "double", "semicolons": "always", "trailingCommas": "all", "arrowParentheses": "always" }
+  },
+  "assist": { "enabled": false },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+      "style": {
+        "noNonNullAssertion": "off",
+        "noDescendingSpecificity": "off"
+      },
+      "a11y": {
+        // Reported for an icon link that has an aria-label.
+        "useAnchorContent": "off",
+        "useSemanticElements": "off"
+      },
+      "suspicious": {
+        "noAssignInExpressions": "off",
+        "useIterableCallbackReturn": "off",
+        "noControlCharactersInRegex": "off"
+      },
+      "correctness": {
+        // `return input.acceptToken(...)` ends a tokenizer branch in one line.
+        "noVoidTypeReturn": "off"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["**/*.md"],
+      "formatter": { "enabled": false }
+    },
+    {
+      "includes": ["packages/codemirror-spreadsheet/src/**", "!packages/codemirror-spreadsheet/src/tree.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "@codemirror/language": {
+                    "importNames": ["syntaxTree"],
+                    "message": "Use formulaTree, which reads the whole formula's tree."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

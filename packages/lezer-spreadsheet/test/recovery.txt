@@ -1,0 +1,39 @@
+# Nested call missing close parens
+
+=IF(A1>0,SUM(B1:B3
+
+==>
+
+Formula(RefFunctionCall(RefFunction,ArgList(BinaryExpression(Cell,CompareOp,Number),Separator,FunctionCall(Function,ArgList(RangeReference(Cell,Cell),⚠)),⚠)))
+
+# Unterminated string in a call
+
+=LEFT("abc,1)
+
+==>
+
+Formula(FunctionCall(Function,ArgList(String,⚠)))
+
+# An optional parameter at the end of what is typed
+
+=LAMBDA(x,[y]
+
+==>
+
+Formula(FunctionCall(Function,ArgList(Name,Separator,OptionalParameter,⚠)))
+
+# A table's brackets while they are typed
+
+=Orders[[#Headers],[
+
+==>
+
+Formula(StructuredReference(TableName,SpecialItem,Separator,⚠))
+
+# A quoted sheet range while it is typed
+
+='[1]Sheet 1:Sh
+
+==>
+
+Formula(QualifiedReference(File,SheetRange(SheetName,SheetName),⚠))

@@ -1,0 +1,353 @@
+---
+title: CodeMirror Spreadsheet
+description: A CodeMirror 6 language for spreadsheet formulas, with completion, argument hints, reference colors, and choosing cells on a grid with the arrow keys or the mouse.
+---
+
+import * as api from "@/docs/api";
+import { FormulaDemo } from "./demo";
+
+<FormulaDemo />
+
+## Installation
+
+<PackageManagers install="codemirror-spreadsheet @codemirror/state @codemirror/view @codemirror/language @codemirror/autocomplete @codemirror/commands" />
+
+The `@codemirror/*` packages are peer dependencies: keep one copy of each.
+
+## Usage
+
+```ts title="formula-bar.ts"
+import { EditorView, keymap } from "@codemirror/view";
+import { defaultKeymap, history, historyKeymap } from "@codemirror/commands";
+import { spreadsheet, onReferencesChange } from "codemirror-spreadsheet";
+
+new EditorView({
+  parent: document.querySelector("#formula-bar")!,
+  doc: "=SUM(A1:B2)",
+  extensions: [
+    history(),
+    keymap.of([...defaultKeymap, ...historyKeymap]),
+    EditorView.contentAttributes.of({ "aria-label": "Formula" }),
+    spreadsheet({
+      functions: [{ name: "SUM", description: "Adds numbers.", parameters: [{ name: "number", repeating: true }] }],
+      sheets: ["Sheet1", "Prices"],
+      names: [{ name: "TaxRate", refersTo: "Sheet1!$H$1" }],
+    }),
+    // Outline each range on your grid in its color.
+    onReferencesChange((references) => console.log(references)),
+  ],
+});
+```
+
+To show a formula without editing it, add `EditorState.readOnly.of(true)`: it keeps its colors, and the keys, pointing, list and hint are off.
+
+Everything the editor completes comes from your application, called the host on this page: the functions its calculation engine supports, and its sheets, names and tables. In the other samples, `workbook`, `grid` and `functions` stand for the host's own code.
+
+<AttrTable head={["Item of", "Fields"]} rows={api.hostItems} />
+
+## Excel and Google Sheets [#products]
+
+The editor parses formulas from both. A preset sets every option below to what one of them does; spread it and change what you need. The rows from `argumentHints.closeOnEscape` down need `pointing`.
+
+```ts title="presets.ts"
+import { commaDecimalDialect, excel, googleSheets, spreadsheet } from "codemirror-spreadsheet";
+
+spreadsheet({ ...excel, functions });
+spreadsheet({ ...googleSheets, functions });
+
+spreadsheet({ ...excel, functions, dialect: { ...excel.dialect, ...commaDecimalDialect } });
+```
+
+<AttrTable head={["", "excel", "googleSheets", "Option"]} rows={api.presets} />
+
+## Completion
+
+The editor completes the functions, names, sheets and tables the host provides. The list shows the entries that start with the typed text, or with `completionMatch` also those that contain it.
+
+<AttrTable head={["Typed", "Offered", "From"]} rows={api.completion} />
+
+Inside a call, a hint shows the function's parameters with the current one marked. A parameter can list its `values`, which are offered while the caret is in that argument.
+
+```ts title="values.ts"
+import { spreadsheet } from "codemirror-spreadsheet";
+
+spreadsheet({
+  functions: [{
+    name: "VLOOKUP",
+    parameters: [
+      { name: "search_key" },
+      { name: "range" },
+      { name: "index" },
+      { name: "is_sorted", optional: true, values: ["TRUE", { value: "FALSE", description: "Exact match" }] },
+    ],
+  }],
+});
+```
+
+Shorter names come first, or with `completionOrder` the alphabet. To change the order, set `boost` on a function, from -99 to 99.
+
+## Pointing
+
+Pointing is choosing a cell on the grid while typing a formula, with the arrow keys or the mouse. The editor writes the reference. The host supplies the grid: its size, the active cell, and what happens on Enter and Escape.
+
+```ts title="formula-bar.ts"
+import { EditorView, keymap } from "@codemirror/view";
+import { EditorState } from "@codemirror/state";
+import { defaultKeymap, history, historyKeymap } from "@codemirror/commands";
+import { closedFormula, setFormulaMode, spreadsheet } from "codemirror-spreadsheet";
+
+const extensions = [
+  history(),
+  keymap.of([...defaultKeymap, ...historyKeymap]),
+  spreadsheet({
+    // Rows and columns count from zero: A1 is { row: 0, column: 0 }.
+    origin: () => grid.activeCell,
+    // The formula's own sheet, which stays while another sheet is on screen.
+    sheet: () => grid.activeCell.sheet,
+    pointing: {
+      mode: "ready",
+      // The sheet pointed at: the formula's own unless the reference has a prefix. Not null once sheet is set.
+      rows: (state, sheet) => workbook.rowCount(sheet!),
+      columns: (state, sheet) => workbook.columnCount(sheet!),
+      // direction is where to go next: { rows: 1, columns: 0 } after Enter.
+      commit(view, direction) {
+        workbook.setCell(grid.activeCell, closedFormula(view.state));
+        grid.moveActiveCell(direction);
+        showActiveCell();
+        return true;
+      },
+      // An arrow key, Enter or Tab while nothing is being edited.
+      navigate(view, direction) {
+        grid.moveActiveCell(direction);
+        showActiveCell();
+        return true;
+      },
+      cancel() {
+        showActiveCell();
+        return true;
+      },
+    },
+  }),
+];
+const view = new EditorView({ parent: document.querySelector("#formula-bar")!, extensions });
+
+/** Call it when the active cell changes. A new state starts the cell's own undo history, in ready mode. */
+function showActiveCell() {
+  view.setState(EditorState.create({ doc: workbook.cellText(grid.activeCell), extensions }));
+  grid.focus();
+}
+
+/** Call it with the character typed on the grid, or with nothing for F2 and a double click. */
+function startEntry(typed?: string) {
+  const end = typed?.length ?? view.state.doc.length;
+  view.dispatch({
+    changes: typed === undefined ? [] : { from: 0, to: view.state.doc.length, insert: typed },
+    selection: { anchor: end },
+    effects: setFormulaMode.of(typed === undefined ? "edit" : "enter"),
+  });
+  view.focus();
+}
+```
+
+`commit` and `cancel` return true when the entry has ended, and false to keep it open; either way the key goes no further. In ready mode Enter, Tab and the arrow keys call `navigate` instead, which returns false to let the key go on. To set the mode later, dispatch `setFormulaMode`.
+
+For the mouse, call `pointAt` when a cell is pressed. It returns false where no reference fits, and in ready mode.
+
+```ts title="grid.ts"
+import { commitFormula, getFormulaMode, onFormulaModeChange, onPointerChange, pointAt } from "codemirror-spreadsheet";
+
+grid.onCellMouseDown = (event, cell) => {
+  // Shift extends the reference to a range. Ctrl or Cmd adds another: A1,C3.
+  const options = { sheet: grid.shownSheet, extend: event.shiftKey, add: event.ctrlKey || event.metaKey };
+  if (pointAt(view, cell, options)) {
+    event.preventDefault();
+    return;
+  }
+  // No reference fits here: commit the entry, and select the cell unless the host kept it open.
+  if (getFormulaMode(view.state) !== "ready") commitFormula()(view);
+  if (getFormulaMode(view.state) !== "ready") return;
+  grid.select(cell);
+  showActiveCell();
+};
+
+// Add to extensions in formula-bar.ts. Ctrl+PageDown points at another sheet: show the sheet pointed at until the entry ends.
+export const followSheets = [
+  onPointerChange((pointer) => pointer && grid.showSheet(pointer.sheetTo ?? pointer.sheet ?? grid.activeCell.sheet)),
+  onFormulaModeChange((mode) => mode === "ready" && grid.showSheet(grid.activeCell.sheet)),
+];
+
+// A drag: stretch the reference to each cell the mouse enters.
+grid.onCellMouseEnter = (event, cell) => {
+  if (event.buttons === 1) pointAt(view, cell, { sheet: grid.shownSheet, extend: true });
+};
+
+grid.onColumnHeaderMouseDown = (event, column) => {
+  if (pointAt(view, { row: 0, column }, { sheet: grid.shownSheet, span: "columns", extend: event.shiftKey })) event.preventDefault();
+};
+```
+
+<AttrTable head={["pointAt option", "Does"]} rows={api.pointAtOptions} />
+
+The cell can also be a range, `{ startRow, startColumn, endRow, endColumn }`, for a merged cell or a finished drag.
+
+### Formula bar and in-cell editor [#in-cell]
+
+Excel and Google Sheets show an entry in the formula bar and in the cell at once. Use a view for each, with the same options. `mirrorFormula` copies the text, the caret and the mode to the other view, and `sharedHistory` sends the in-cell editor's undo and redo to the formula bar. Pointing, and the completion list, stay with the view being typed in: read the mode and the pointer from that view. While the grid shows another sheet, keep the in-cell editor in the page rather than hide it with `display: none`, which takes its focus.
+
+```ts title="in-cell.ts"
+import { defaultKeymap, history, historyKeymap } from "@codemirror/commands";
+import { EditorState } from "@codemirror/state";
+import { EditorView, keymap } from "@codemirror/view";
+import { mirrorFormula, sharedHistory, type SpreadsheetConfig, spreadsheet } from "codemirror-spreadsheet";
+
+// commit, navigate and cancel as in formula-bar.ts.
+const options = {
+  functions,
+  origin: () => grid.activeCell,
+  sheet: () => grid.activeCell.sheet,
+  pointing: { mode: "ready", commit, navigate, cancel },
+} satisfies SpreadsheetConfig;
+
+// The formula bar keeps the undo history for both.
+const barExtensions = [history(), keymap.of([...defaultKeymap, ...historyKeymap]), spreadsheet(options), mirrorFormula(() => cell)];
+const cellExtensions = [sharedHistory(() => bar), keymap.of(defaultKeymap), spreadsheet(options), mirrorFormula(() => bar)];
+const bar: EditorView = new EditorView({ parent: document.querySelector("#formula-bar")!, extensions: barExtensions });
+const cell: EditorView = new EditorView({ parent: grid.cellEditor, extensions: cellExtensions });
+
+function showActiveCell() {
+  const doc = workbook.cellText(grid.activeCell);
+  bar.setState(EditorState.create({ doc, extensions: barExtensions }));
+  cell.setState(EditorState.create({ doc, extensions: cellExtensions }));
+  grid.focus();
+}
+
+// startEntry and pointAt act on this view: the cell, unless the formula bar has focus.
+const editing = () => (bar.hasFocus ? bar : cell);
+```
+
+## Modes
+
+With `pointing` set, the editor is in one of four modes. `getFormulaMode(state)` reads the mode, and the editor's content element has it in `data-formula-mode`.
+
+<AttrTable head={["Mode", "When", "Arrow keys"]} rows={api.modes} />
+
+### Keys
+
+These are `pointingKeymap`, the default. A preset's keymap has only its own spreadsheet's keys. Without `pointing`, only F4 acts.
+
+<AttrTable head={["Key", "Action"]} rows={api.keys} />
+
+## Customization
+
+Highlighting, reference colors, keys and pointer movement can each be replaced. The syntax colors are CSS variables, with one value for a light theme and one for a dark theme.
+
+```ts title="custom.ts"
+import { HighlightStyle, syntaxHighlighting } from "@codemirror/language";
+import { tags } from "@lezer/highlight";
+import { excelKeymap, pointSheet, spreadsheet } from "codemirror-spreadsheet";
+
+[
+  spreadsheet({
+    highlight: false,
+    referenceColors: ["var(--ref-1)", "var(--ref-2)", "var(--ref-3)"],
+    // The first binding of a key that applies is the one that runs.
+    keymap: [{ key: "Tab", run: pointSheet(1), shift: pointSheet(-1) }, ...excelKeymap],
+    pointing: {
+      move: (from, by) => grid.cellAfter(from, by),
+      formatReference: (reference) => workbook.tableColumnAt(reference.range),
+    },
+  }),
+  syntaxHighlighting(HighlightStyle.define([
+    { tag: tags.function(tags.variableName), color: "var(--purple)" },
+  ])),
+];
+```
+
+<AttrTable head={["Class", "Element"]} rows={api.classes} />
+
+To change an option later, put `spreadsheet()` in a `Compartment`, and keep the new value in the extensions `showActiveCell` creates a state with. The editor's own text goes through `EditorState.phrases`: "Learn more", "column", "table", "sheet", "name", "$ selected", "Ready", "Enter mode: arrow keys choose cells" and "Edit mode: arrow keys move the caret".
+
+## Functions and locales [#functions-section]
+
+The package does not include a function list, because each calculation engine supports different functions. Pass a list, or build one from the names an engine reports. See [Examples](/examples/).
+
+```ts title="functions.ts"
+import { HyperFormula } from "hyperformula";
+import ptPT from "hyperformula/i18n/languages/ptPT";
+import { commaDecimalDialect, excelDialect, functionsFromNames, localizeDialect, spreadsheet, translateFormula } from "codemirror-spreadsheet";
+import docs from "./functions.json";
+
+const functions = functionsFromNames(HyperFormula.getRegisteredFunctionNames("enGB"), docs);
+
+// Calls to MYFN, and to unknown names, are UserFunction nodes.
+spreadsheet({
+  functions: [...functions, { name: "MYFN", userDefined: true, helpUrl: "https://example.com/myfn", parameters: [{ name: "x" }] }],
+});
+
+// English names to local ones: functions, booleans, errors and table items.
+const portuguese = localizeDialect(
+  { ...excelDialect, ...commaDecimalDialect },
+  { ...ptPT.functions, TRUE: "VERDADEIRO", FALSE: "FALSO", "#N/A": "#N/D", "#VALUE!": "#VALOR!" },
+);
+spreadsheet({ dialect: portuguese, functions });
+
+const shown = translateFormula("=SUM(1.5,A1)", excelDialect, portuguese); // =SOMA(1,5;A1)
+translateFormula(shown, portuguese, excelDialect); // =SUM(1.5,A1)
+```
+
+## API reference
+
+### spreadsheet(config) [#api-spreadsheet]
+
+<AttrTable head={["Option", "Default", "Description"]} rows={api.spreadsheetOptions} />
+
+### pointing [#api-pointing]
+
+<AttrTable head={["Option", "Default", "Description"]} rows={api.pointingOptions} />
+
+### State [#api-state]
+
+<AttrTable head={["Function", "Returns"]} rows={api.state} />
+
+The first four have listeners, called on each change: `onReferencesChange`, `onActiveReferenceChange`, `onPointerChange`, `onFormulaModeChange`. To set the mode, dispatch `setFormulaMode.of("ready" | "enter" | "edit")`, as in [Pointing](#pointing).
+
+### Commands [#api-commands]
+
+Except for `pointAt`, `canPoint` and the two hint commands, which `argumentHints` binds, each is bound in `pointingKeymap` and can be bound to other keys. A command returns false when it does not apply.
+
+<AttrTable head={["Command", "Does"]} rows={api.commands} />
+
+### Mode transitions [#api-transitions]
+
+`formulaTransitions[mode][event]` contains every transition; the constants `FormulaMode` and `FormulaEvent` hold the names. Each column is the mode the editor is in, and each cell the mode it goes to. The `transitions` option changes entries.
+
+<AttrTable head={["Event", "When", "ready", "enter", "point", "edit"]} rows={api.transitions} />
+
+### Helpers [#api-helpers]
+
+<AttrTable head={["Function", "Returns"]} rows={api.helpers} />
+
+### Dialects [#api-dialects]
+
+<AttrTable head={["Dialect", "Accepts"]} rows={api.dialects} />
+
+## Grammar
+
+The grammar is published on its own as `lezer-spreadsheet`, for parsing formulas without an editor. It follows Aivaloglou, Hoepelman and Hermans, [*A grammar for spreadsheet formulas evaluated on two large datasets*](https://doi.org/10.1109/SCAM.2015.7335408) (SCAM 2015), and is tested against the formulas of those datasets.
+
+<PackageManagers install="lezer-spreadsheet" />
+
+```ts title="parse.ts"
+import { googleSheetsDialect, parser, parserFor } from "lezer-spreadsheet";
+
+parser.parse("=SUM(A1:B2)").toString();
+// Formula("=",FunctionCall(Function,ArgList("(",RangeReference(Cell,":",Cell),")")))
+
+parserFor(googleSheetsDialect).parse("=SUM(A2:A)");
+```
+
+<AttrTable head={["Syntax", "Example"]} rows={api.syntax} />
+
+The package also reads and writes cell names: `parseCell("$B$2")` is `{ row: 1, column: 1, rowAbsolute: true, columnAbsolute: true }`, `formatCell` is its inverse, and `columnLetters(26)` names a column.
+
+An incomplete formula still parses: `=SUM(A1,` is a function call whose argument list ends in an error node. The node names are listed in the [package README](https://github.com/BrianHung/codemirror-spreadsheet/tree/main/packages/lezer-spreadsheet#nodes).
