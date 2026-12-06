@@ -4,15 +4,15 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "next dev --webpack",
-    "build": "next build --webpack",
-    "start": "node scripts/serve.ts",
+    "dev": "tsx scripts/assets.ts && next dev --webpack",
+    "build": "tsx scripts/assets.ts && next build --webpack",
+    "start": "docs-ui-serve 4181",
     "typecheck": "pnpm --filter lezer-spreadsheet grammar && tsc -p .",
     "e2e": "playwright test"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
-    "@brianhung/docs-ui": "^0.1.1",
+    "@brianhung/docs-ui": "^0.1.2",
     "@codemirror/autocomplete": "^6.20.0",
     "@codemirror/commands": "^6.8.0",
     "@codemirror/language": "^6.11.0",
@@ -44,6 +44,7 @@
     "@types/node": "^24",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
-    "esbuild": "^0.25.0"
+    "esbuild": "^0.25.0",
+    "tsx": "^4.23.15"
   }
 }

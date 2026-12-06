@@ -3,7 +3,7 @@
   "compilerOptions": {
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "jsx": "react-jsx",
-    "types": ["node", "mdx"],
+    "types": ["node", "mdx", "@brianhung/docs-ui/env"],
     "plugins": [{ "name": "next" }],
     "paths": {
       "codemirror-spreadsheet": ["../../packages/codemirror-spreadsheet/src/index.ts"],

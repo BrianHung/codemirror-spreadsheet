@@ -8,7 +8,7 @@ export default defineConfig({
   use: { baseURL: "http://localhost:4180" },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: {
-    command: "pnpm build && node scripts/serve.ts 4180",
+    command: "pnpm build && pnpm exec docs-ui-serve 4180",
     url: "http://localhost:4180",
     reuseExistingServer: !process.env.CI,
     timeout: 300_000,

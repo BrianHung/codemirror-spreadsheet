@@ -1,8 +1,11 @@
-import { DocsPage, docsMetadata } from "@/lib/page";
+import { MdxPage, pageMetadata } from "@brianhung/docs-ui/server";
+import { site } from "@/lib/site";
 import * as mdx from "../../../content/examples/index.mdx?collection=docs";
 
-export const metadata = docsMetadata(mdx, "/examples/");
+const { title, description } = mdx.frontmatter;
+
+export const metadata = pageMetadata(site, { path: "/examples/", heading: title, description });
 
 export default function Examples() {
-  return <DocsPage mdx={mdx} md="/examples.md" />;
+  return <MdxPage mdx={mdx} title={title} description={description} md="/examples.md" column />;
 }

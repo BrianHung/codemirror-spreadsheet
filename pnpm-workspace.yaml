@@ -8,6 +8,6 @@ minimumReleaseAgeExclude:
   - "@biomejs/cli-linux-x64@2.6.10"
   - "@biomejs/cli-win32-arm64@2.6.10"
   - "@biomejs/cli-win32-x64@2.6.10"
-  - "@brianhung/docs-ui@0.1.1"
+  - "@brianhung/docs-ui"
 onlyBuiltDependencies:
   - esbuild

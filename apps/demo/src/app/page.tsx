@@ -1,9 +1,15 @@
-import { JsonLd, softwareLd } from "@brianhung/docs-ui/server";
-import { DocsPage, docsMetadata } from "@/lib/page";
+import { JsonLd, MdxPage, pageMetadata, softwareLd } from "@brianhung/docs-ui/server";
 import { PACKAGE, REPO, site } from "@/lib/site";
 import * as mdx from "../../content/index.mdx?collection=docs";
 
-export const metadata = docsMetadata(mdx, "/", `${site.name} · A formula editor for spreadsheets`);
+const { title, description } = mdx.frontmatter;
+
+export const metadata = pageMetadata(site, {
+  path: "/",
+  heading: title,
+  title: `${site.name} · A formula editor for spreadsheets`,
+  description,
+});
 
 const software = {
   package: PACKAGE,
@@ -16,8 +22,8 @@ const software = {
 
 export default function Home() {
   return (
-    <DocsPage mdx={mdx} md="/docs.md">
-      <JsonLd data={softwareLd(site, { path: "/", heading: site.name, description: mdx.frontmatter.description }, software)} />
-    </DocsPage>
+    <MdxPage mdx={mdx} title={title} description={description} md="/docs.md" column>
+      <JsonLd data={softwareLd(site, { path: "/", heading: site.name, description }, software)} />
+    </MdxPage>
   );
 }

@@ -188,8 +188,8 @@ importers:
         specifier: ^1.9.0
         version: 1.9.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@brianhung/docs-ui':
-        specifier: ^0.1.1
-        version: 0.1.1(@base-ui/react@1.9.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(next@16.5.0(@babel/core@7.29.17(supports-color@7.2.0))(@playwright/test@1.63.0)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)
+        specifier: ^0.1.2
+        version: 0.1.2(@base-ui/react@1.9.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(next@16.5.0(@babel/core@7.29.17(supports-color@7.2.0))(@playwright/test@1.63.0)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)
       '@codemirror/autocomplete':
         specifier: ^6.20.0
         version: 6.20.4
@@ -281,6 +281,9 @@ importers:
       esbuild:
         specifier: ^0.25.0
         version: 0.25.12
+      tsx:
+        specifier: ^4.23.15
+        version: 4.23.15
 
   packages/codemirror-spreadsheet:
     dependencies:
@@ -564,8 +567,9 @@ packages:
   '@braidai/lang@1.1.2':
     resolution: {integrity: sha512-qBcknbBufNHlui137Hft8xauQMTZDKdophmLFv05r2eNmdIv/MlPuP4TdUknHG68UdWLgVZwgxVe735HzJNIwA==}
 
-  '@brianhung/docs-ui@0.1.1':
-    resolution: {integrity: sha512-0KS8lC1EbQhwn+Qxg12LVmqyEPGmqc9ELCsDPw4tKLm+u6DqTRR8QaImgJGAJ5LsiEmWzDmDIbJrl8jffsgOUw==, tarball: https://npm.pkg.github.com/download/@brianhung/docs-ui/0.1.1/f796fed78f00dedab90e83bb34eba9f13dc7e096}
+  '@brianhung/docs-ui@0.1.2':
+    resolution: {integrity: sha512-bQEpHUg2ijl45IipPTdCt/Q3bNypMjdb++g284GybSncRvcgSioNs4/TI3g2FFA+tpxrC19RSBGCsMrn4789zA==, tarball: https://npm.pkg.github.com/download/@brianhung/docs-ui/0.1.2/4e129bae1ee5bf6082ae038df6c17142644e63ce}
+    hasBin: true
     peerDependencies:
       '@base-ui/react': ^1.9.0
       next: '>=15'
@@ -3806,7 +3810,7 @@ snapshots:
 
   '@braidai/lang@1.1.2': {}
 
-  '@brianhung/docs-ui@0.1.1(@base-ui/react@1.9.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(next@16.5.0(@babel/core@7.29.17(supports-color@7.2.0))(@playwright/test@1.63.0)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)':
+  '@brianhung/docs-ui@0.1.2(@base-ui/react@1.9.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(next@16.5.0(@babel/core@7.29.17(supports-color@7.2.0))(@playwright/test@1.63.0)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)':
     dependencies:
       '@base-ui/react': 1.9.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@pierre/highlights': 0.6.0

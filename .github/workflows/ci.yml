@@ -12,6 +12,10 @@ concurrency:
 
 permissions:
   contents: read
+  packages: read
+
+env:
+  GITHUB_PACKAGES_TOKEN: ${{ secrets.GITHUB_PACKAGES_TOKEN || github.token }}
 
 jobs:
   check:
@@ -22,10 +26,8 @@ jobs:
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: pnpm }
-      # The docs site's @brianhung/docs-ui is on GitHub Packages
+      # pnpm reads a registry token from the user's .npmrc, not the repository's
       - run: echo "//npm.pkg.github.com/:_authToken=$GITHUB_PACKAGES_TOKEN" >> "${NPM_CONFIG_USERCONFIG:-$HOME/.npmrc}"
-        env:
-          GITHUB_PACKAGES_TOKEN: ${{ secrets.GITHUB_PACKAGES_TOKEN }}
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
       - run: pnpm typecheck
@@ -41,10 +43,8 @@ jobs:
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: pnpm }
-      # The docs site's @brianhung/docs-ui is on GitHub Packages
+      # pnpm reads a registry token from the user's .npmrc, not the repository's
       - run: echo "//npm.pkg.github.com/:_authToken=$GITHUB_PACKAGES_TOKEN" >> "${NPM_CONFIG_USERCONFIG:-$HOME/.npmrc}"
-        env:
-          GITHUB_PACKAGES_TOKEN: ${{ secrets.GITHUB_PACKAGES_TOKEN }}
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter demo exec playwright install --with-deps chromium
       - run: pnpm e2e
