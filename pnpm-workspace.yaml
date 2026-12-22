@@ -1,0 +1,21 @@
+packages:
+  - packages/*
+  - apps/*
+# A package-only install deliberately skips the private docs dependencies.
+verifyDepsBeforeRun: false
+allowBuilds:
+  esbuild: true
+minimumReleaseAgeExclude:
+  - "codemirror-parameter-hints"
+  - "@biomejs/cli-darwin-arm64@2.6.10"
+  - "@biomejs/cli-linux-x64@2.6.10"
+  - "@biomejs/cli-win32-arm64@2.6.10"
+  - "@biomejs/cli-win32-x64@2.6.10"
+  - "@brianhung/docs-ui"
+  - codemirror-parameter-hints@0.2.0
+onlyBuiltDependencies:
+  - esbuild
+overrides:
+  mocha>serialize-javascript: 7.1.5
+  mocha>glob: 14.0.6
+  minimatch@9: 11.0.13

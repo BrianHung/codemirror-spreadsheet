@@ -1,0 +1,31 @@
+# A cell of another table, and of a table on another sheet
+
+=Table 1::B2+Sheet 2::Totals::$A$1
+
+==>
+
+Formula(BinaryExpression(QualifiedReference(TableName,Cell),ArithOp,QualifiedReference(SheetName,TableName,Cell)))
+
+# A range of another table in a call
+
+=SUM(Table 1::B2:C3,A1)
+
+==>
+
+Formula(FunctionCall(Function,ArgList(RangeReference(QualifiedReference(TableName,Cell),Cell),Separator,Cell)))
+
+# Whole columns by their letters, up to the last column, and whole rows as ranges
+
+=SUM(B,$C,5:5)+ALL+ALM+SU(1)
+
+==>
+
+Formula(BinaryExpression(FunctionCall(Function,ArgList(Column,Separator,Column,Separator,RowRange(Row,Row))),ArithOp,Column,ArithOp,Name,ArithOp,FunctionCall(Function,ArgList(Number))))
+
+# A function's name without its call is a name, not a whole column
+
+=IF+B
+
+==>
+
+Formula(BinaryExpression(Name,ArithOp,Column))

@@ -1,0 +1,50 @@
+{
+  "name": "demo",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node ../../bin/build-docs.cjs && docs-ui-notices ../../LICENSE && next dev --webpack --hostname 127.0.0.1",
+    "build": "node ../../bin/build-docs.cjs && docs-ui-notices ../../LICENSE && next build --webpack",
+    "start": "docs-ui-serve 4181",
+    "typecheck": "pnpm --filter lezer-spreadsheet grammar && fumadocs-mdx && tsc -p .",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.9.0",
+    "@brianhung/docs-ui": "^0.7.0",
+    "@codemirror/autocomplete": "^6.20.0",
+    "@codemirror/commands": "^6.8.0",
+    "@codemirror/language": "^6.11.0",
+    "@codemirror/lint": "^6.9.8",
+    "@codemirror/state": "^6.5.0",
+    "@codemirror/view": "^6.38.0",
+    "@glideapps/glide-data-grid": "6.0.3",
+    "@ironcalc/wasm": "^0.9.1",
+    "@lezer/highlight": "^1.2.5",
+    "@tailwindcss/postcss": "^4.3.5",
+    "codemirror-parameter-hints": "^1.0.0-alpha.1",
+    "codemirror-spreadsheet": "workspace:^1.0.0-alpha.2",
+    "fumadocs-core": "^16.19.11",
+    "fumadocs-mdx": "^15.6.6",
+    "lezer-spreadsheet": "workspace:^1.0.0-alpha.2",
+    "lodash": "^4.18.1",
+    "marked": "^4.3.0",
+    "next": "^16.5.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-responsive-carousel": "^3.2.23",
+    "spreadsheet-formula-check": "workspace:^1.0.0-alpha.2",
+    "tailwindcss": "^4.3.5",
+    "tw-animate-css": "^1.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/mdx": "^2.0.14",
+    "@types/node": "^24",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "hyperformula": "3.5.0"
+  }
+}

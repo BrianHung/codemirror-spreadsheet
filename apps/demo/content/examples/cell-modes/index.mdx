@@ -1,0 +1,53 @@
+---
+title: Cell Modes
+description: Choose how the grid opens cells and handles Enter.
+---
+
+import startEntry from "@/examples/start-entry.ts?raw";
+
+The host owns the active cell and decides when to open the editor. `pointing()` handles the entry once it is open. Choosing a dialect installs that app's editing keys. It does not take over your grid's keys.
+
+## Opening a Cell
+
+| Action on the ready grid | Excel-style host | Sheets-style host |
+| --- | --- | --- |
+| Enter or Shift+Enter | Move down or up | Open the selected cell for editing |
+| Type a character | Replace the contents in enter mode | Replace the contents in enter mode |
+| F2 | Keep the contents in edit mode | Keep the contents in edit mode |
+| Double-click | Enter mode for an empty cell, edit mode for existing contents | Enter mode for an empty cell, edit mode for existing contents |
+
+In enter mode, arrows choose cells where a reference can go. If none can go there, the dialect decides whether an arrow commits the entry or stays in it. In edit mode, arrows move the caret. Mouse reference selection also depends on the caret position and any selected text. `point` is the derived mode while a reference is being selected. Set only `ready`, `enter` or `edit`.
+
+This wiring builds on the [formula bar](/examples/formula-bar/) example. `currentDialect()` returns the host's selected dialect.
+
+<Code title="start-entry.ts" code={startEntry} />
+
+If the formula bar has focus in ready mode, its Enter command calls `pointing({navigate})`. Apply the same host policy there. The [formula bar example's `navigate` callback](/examples/formula-bar/#setting-up-the-entry) opens editing for Sheets and moves the selection for Excel. Keep `commit` for saving an open entry and `cancel` for discarding it.
+
+## While Editing
+
+| Key or input | Behavior |
+| --- | --- |
+| Enter with a selected completion | Accept the completion and keep the cell open |
+| Tab with a selected completion | Accept the completion |
+| Shift+Enter with a selected completion | Sheets accepts it. Excel commits and moves up |
+| Shift+Tab with an open completion list | Sheets selects the previous option, stopping at the first. Excel commits and moves left |
+| Escape with an open completion list | Close the list and keep the cell open |
+| Escape after the list closes | Cancel the entry, subject to the dialect's parameter-hint and snippet keys |
+| Enter or Shift+Enter | Commit and move down or up |
+| Tab or Shift+Tab | Commit and move right or left, after snippet navigation |
+| F2 | Switch editing behavior, with Sheets also able to adopt the reference at the caret |
+
+Starting with `=` or `+` permits reference selection in both apps. Starting with `-` permits it in Excel. Sheets treats a lone `-` as text and an arrow commits it.
+
+Sheets switches from edit mode when plain text becomes a formula. Excel's F2 explicitly keeps edit mode, even in an empty cell. Press F2 again to permit pointing where a reference can go. Double-clicking an empty Excel cell starts an entry instead.
+
+F2 is not identical across the apps. Sheets can adopt a typed reference at the caret and use it as the pointing origin. Excel switches modes without adopting that reference.
+
+Install `pointing()` before autocomplete and parameter hints so its dialect keymap has priority. The exported commands return false when another binding should handle the key. A host can install its own keymap with `pointing({defaultKeymap: false})`.
+
+## React
+
+Create the `EditorView` in an effect and keep it in a ref. When opening a fresh cell state, pass `pointing({mode: "edit"})` or `pointing({mode: "enter"})`. When reusing the current state, dispatch `setFormulaModeEffect.of(mode)` in the same transaction as the opening changes and selection. Destroy the view on unmount.
+
+Read the current mode with `formulaMode(view.state)` or `data-cell-mode` on the content element. Let CodeMirror track the mode through transactions. React only needs to subscribe when displaying it. The [React example](/examples/react/) shows that subscription.

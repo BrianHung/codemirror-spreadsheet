@@ -1,0 +1,87 @@
+# A number takes the rest of its word
+
+=12abc+1.2.3+1e+A1+1.5e-
+
+==>
+
+Formula(BinaryExpression(Number,ArithOp,Number,ArithOp,Number,ArithOp,Number))
+
+# A range cut short at its operator
+
+=SUM(1:,$B:,A1:)
+
+==>
+
+Formula(FunctionCall(Function,ArgList(RowRange(Row,⚠),Separator,ColumnRange(Column,⚠),Separator,RangeReference(Cell,⚠))))
+
+# A dollar sign starts a reference being typed, and is part of a name elsewhere
+
+=$+$A+Price$
+
+==>
+
+Formula(BinaryExpression(Cell,ArithOp,Cell,ArithOp,Name))
+
+# An error value cut short, or one the dialect lacks
+
+=SUM(#N,#N/,#DIV/0,#FOO)
+
+==>
+
+Formula(FunctionCall(Function,ArgList(Error,Separator,Error,Separator,Error,Separator,Error)))
+
+# After a sheet, a lone hash or an unknown error value is a reference error
+
+=Sheet1!#+Sheet1!#N
+
+==>
+
+Formula(BinaryExpression(QualifiedReference(SheetName,RefError),ArithOp,QualifiedReference(SheetName,RefError)))
+
+# An error value is the longest name it starts with
+
+=#N/A/2
+
+==>
+
+Formula(BinaryExpression(Error,ArithOp,Number))
+
+# A hash after a reference spills it, unless a name follows
+
+=SUM(A1#+1,A1#N/A)
+
+==>
+
+Formula(FunctionCall(Function,ArgList(BinaryExpression(SpillReference(Cell),ArithOp,Number),Separator,Cell,⚠(Error))))
+
+# A special item runs from its hash to its bracket, and a hash inside a column's name is part of it
+
+=T[#Hea]+T[Col#x]
+
+==>
+
+Formula(BinaryExpression(StructuredReference(TableName,SpecialItem),ArithOp,StructuredReference(TableName,ColumnName)))
+
+# A double colon after a name is a table's prefix
+
+=A::B
+
+==>
+
+Formula(QualifiedReference(TableName,Name))
+
+# A string cut short takes the rest of the formula
+
+=LEFT("abc,1)
+
+==>
+
+Formula(FunctionCall(Function,ArgList(String,⚠)))
+
+# A field's name runs to a dot that another field's name follows
+
+=A2.Price.9+A2.Price.Tax
+
+==>
+
+Formula(BinaryExpression(FieldAccess(Cell,FieldName),ArithOp,FieldAccess(FieldAccess(Cell,FieldName),FieldName)))

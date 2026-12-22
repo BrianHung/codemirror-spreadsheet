@@ -1,0 +1,48 @@
+---
+title: React
+description: Parameter hints, completions and the mode, drawn by React components.
+---
+
+import { ReactDemo } from "../../demos";
+import useEditorState from "@/examples/use-editor-state.ts?raw";
+import reactEditor from "@/examples/react-editor.tsx?raw";
+import reactHint from "@/examples/react-hint.tsx?raw";
+import reactCompletions from "@/examples/react-completions.tsx?raw";
+
+CodeMirror draws the parameter hint and the completion list as tooltips. This example shows how to render the hint, the list and the formula mode with React components that read the editor's state.
+
+Type a formula such as `=SUM(` to see the hint above the editor and the list and the mode below it.
+
+<ReactDemo />
+
+<PackageManagers install="react react-dom" />
+
+With TypeScript, add their types:
+
+<PackageManagers install="-D @types/react @types/react-dom" />
+
+## Reading Editor State
+
+`useEditorState` subscribes a component to a view and runs its selector again when the state changes.
+
+<Code title="use-editor-state.ts" code={useEditorState} />
+
+## Hiding the Tooltips
+
+With [`tooltip: false`](https://parameter-hints.brianhung.me/docs/#codemirror-parameter-hints.signatureHelp^config.tooltip), the parameter hints draw nothing but keep their state and keys. [`autocompletion`](https://codemirror.net/docs/ref/#autocomplete.autocompletion) has no such option, so a theme rule hides its list.
+
+<Code title="react-editor.tsx" code={reactEditor} />
+
+Any `SpreadsheetDialect` works, such as the one from the [functions](/examples/functions/) example. The class names assume Tailwind with shadcn/ui theme tokens. Positioning uses `style`, so it works without them.
+
+## Drawing the Hint and the List
+
+The hint shows [`currentSignatureHelp`](https://parameter-hints.brianhung.me/docs/#codemirror-parameter-hints.currentSignatureHelp), marks its [`activeParameters`](https://parameter-hints.brianhung.me/docs/#codemirror-parameter-hints.activeParameters), and places itself over the start of the call with [`coordsAtPos`](https://codemirror.net/docs/ref/#view.EditorView.coordsAtPos). Clicking a parameter selects its argument, using the help's [`argumentRanges`](https://parameter-hints.brianhung.me/docs/#codemirror-parameter-hints.SignatureResult.argumentRanges).
+
+<Code title="react-hint.tsx" code={reactHint} />
+
+The list reads [`currentCompletions`](https://codemirror.net/docs/ref/#autocomplete.currentCompletions) and [`selectedCompletionIndex`](https://codemirror.net/docs/ref/#autocomplete.selectedCompletionIndex). Clicking an option selects and accepts it.
+
+<Code title="react-completions.tsx" code={reactCompletions} />
+
+Here the view owns its state. To have React own it, give the view a [`dispatchTransactions`](https://codemirror.net/docs/ref/#view.EditorViewConfig.dispatchTransactions) function that passes each transaction to your store, and update the view from there, as the [in-cell editor](/examples/in-cell/) example routes transactions between two views.

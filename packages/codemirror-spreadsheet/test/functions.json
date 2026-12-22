@@ -1,0 +1,978 @@
+[
+  { "name": "ABS", "description": "Measures distance from zero.", "parameters": [{ "name": "number", "description": "Signed input." }] },
+  {
+    "name": "AND",
+    "description": "Tests whether every condition holds.",
+    "parameters": [
+      { "name": "logical1", "description": "First test." },
+      { "name": "logical2", "description": "Further tests.", "optional": true, "repeating": true }
+    ]
+  },
+  {
+    "name": "AVERAGE",
+    "description": "Computes the arithmetic mean.",
+    "parameters": [
+      { "name": "number1", "description": "First number or range." },
+      { "name": "number2", "description": "More numbers or ranges.", "optional": true, "repeating": true }
+    ]
+  },
+  {
+    "name": "AVERAGEIF",
+    "description": "Averages entries selected by one test.",
+    "parameters": [
+      { "name": "range", "description": "Cells to test." },
+      { "name": "criteria", "description": "Match condition." },
+      { "name": "average_range", "description": "Values to average in matching positions.", "optional": true }
+    ]
+  },
+  {
+    "name": "AVERAGEIFS",
+    "description": "Averages entries that pass every test.",
+    "parameters": [
+      { "name": "average_range", "description": "Values to average." },
+      { "name": "criteria_range1", "description": "First set of cells to test." },
+      { "name": "criteria1", "description": "Condition for those cells." },
+      { "name": "criteria_range2", "description": "Another set of cells.", "optional": true, "repeating": true },
+      { "name": "criteria2", "description": "Condition for that set.", "optional": true, "repeating": true }
+    ]
+  },
+  { "name": "CHAR", "description": "Decodes a character code.", "parameters": [{ "name": "number", "description": "Numeric code." }] },
+  {
+    "name": "CHOOSE",
+    "description": "Selects an item by position.",
+    "parameters": [
+      { "name": "index", "description": "Position starting at 1." },
+      { "name": "value1", "description": "First choice." },
+      { "name": "value2", "description": "Additional choices.", "optional": true, "repeating": true }
+    ]
+  },
+  {
+    "name": "COLUMN",
+    "description": "Finds the column number, counting from 1.",
+    "parameters": [{ "name": "reference", "description": "Cell or range to inspect.", "optional": true }]
+  },
+  {
+    "name": "COLUMNS",
+    "description": "Measures the width of an array in columns.",
+    "parameters": [{ "name": "array", "description": "Array or range to measure." }]
+  },
+  {
+    "name": "CONCAT",
+    "description": "Joins text without a separator.",
+    "parameters": [
+      { "name": "text1", "description": "First input." },
+      { "name": "text2", "description": "More inputs in order.", "optional": true, "repeating": true }
+    ]
+  },
+  {
+    "name": "CONCATENATE",
+    "description": "Appends each piece of text to the previous one.",
+    "parameters": [
+      { "name": "text1", "description": "Initial text." },
+      { "name": "text2", "description": "Text to append.", "optional": true, "repeating": true }
+    ]
+  },
+  {
+    "name": "CONFIDENCE",
+    "description": "Computes the margin of error for a mean using the normal distribution.",
+    "parameters": [
+      { "name": "alpha", "description": "One minus the confidence level." },
+      { "name": "stdev", "description": "Population standard deviation." },
+      { "name": "size", "description": "Sample count." }
+    ]
+  },
+  {
+    "name": "CORREL",
+    "description": "Measures the linear correlation of paired data.",
+    "parameters": [{ "name": "array1", "description": "First series." }, { "name": "array2", "description": "Matching observations." }]
+  },
+  {
+    "name": "COUNT",
+    "description": "Counts numeric entries.",
+    "parameters": [
+      { "name": "value1", "description": "First input." },
+      { "name": "value2", "description": "Additional inputs.", "optional": true, "repeating": true }
+    ]
+  },
+  {
+    "name": "COUNTA",
+    "description": "Counts entries that contain a value.",
+    "parameters": [
+      { "name": "value1", "description": "First input." },
+      { "name": "value2", "description": "Additional inputs.", "optional": true, "repeating": true }
+    ]
+  },
+  {
+    "name": "COUNTBLANK",
+    "description": "Counts empty cells in a range.",
+    "parameters": [{ "name": "range", "description": "Cells to inspect." }]
+  },
+  {
+    "name": "COUNTIF",
+    "description": "Counts cells meeting one condition.",
+    "parameters": [{ "name": "range", "description": "Cells to inspect." }, { "name": "criteria", "description": "Condition to count." }]
+  },
+  {
+    "name": "COUNTIFS",
+    "description": "Counts positions where all conditions hold.",
+    "parameters": [
+      { "name": "range1", "description": "First range." },
+      { "name": "criterion1", "description": "Test for the first range." },
+      { "name": "range2", "description": "Another range of equal size.", "optional": true, "repeating": true },
+      { "name": "criterion2", "description": "Test for that range.", "optional": true, "repeating": true }
+    ]
+  },
+  {
+    "name": "COUNTUNIQUE",
+    "description": "Counts distinct entries across the inputs.",
+    "parameters": [
+      { "name": "value1", "description": "First input." },
+      { "name": "value2", "description": "Additional inputs.", "optional": true, "repeating": true }
+    ]
+  },
+  {
+    "name": "CUMIPMT",
+    "description": "Totals the interest paid over part of a loan.",
+    "parameters": [
+      { "name": "rate", "description": "Interest per period." },
+      { "name": "nper", "description": "Total payment periods." },
+      { "name": "pv", "description": "Original principal." },
+      { "name": "start", "description": "First period to include." },
+      { "name": "end", "description": "Last period to include." },
+      { "name": "type", "description": "Payment timing, 0 for end or 1 for start." }
+    ]
+  },
+  {
+    "name": "DATE",
+    "description": "Builds a date from calendar components.",
+    "parameters": [
+      { "name": "year", "description": "Year number." },
+      { "name": "month", "description": "Month starting at 1." },
+      { "name": "day", "description": "Day within the month." }
+    ]
+  },
+  {
+    "name": "DATEDIF",
+    "description": "Measures elapsed time in calendar units.",
+    "parameters": [
+      { "name": "date1", "description": "Earlier date." },
+      { "name": "date2", "description": "Later date." },
+      { "name": "units", "description": "Unit code such as Y, M or D." }
+    ]
+  },
+  {
+    "name": "DATEVALUE",
+    "description": "Parses a date written as text.",
+    "parameters": [{ "name": "date_string", "description": "Date in a recognized format." }]
+  },
+  {
+    "name": "DAY",
+    "description": "Extracts the day of the month.",
+    "parameters": [{ "name": "number", "description": "Date or serial value." }]
+  },
+  {
+    "name": "DAYS",
+    "description": "Subtracts the starting date from the ending date.",
+    "parameters": [{ "name": "date2", "description": "End of the interval." }, { "name": "date1", "description": "Start of the interval." }]
+  },
+  {
+    "name": "DAYS360",
+    "description": "Counts days on a twelve-month calendar with 30 days per month.",
+    "parameters": [
+      { "name": "date2", "description": "End of the interval." },
+      { "name": "date1", "description": "Start of the interval." },
+      { "name": "format", "description": "Day-count convention.", "optional": true }
+    ]
+  },
+  {
+    "name": "EDATE",
+    "description": "Moves a date by a whole number of months.",
+    "parameters": [
+      { "name": "startdate", "description": "Date to shift." },
+      { "name": "months", "description": "Month offset, negative to go back." }
+    ]
+  },
+  {
+    "name": "EOMONTH",
+    "description": "Finds the last day of a month relative to a date.",
+    "parameters": [
+      { "name": "startdate", "description": "Date in the starting month." },
+      { "name": "months", "description": "Offset in months, zero for this month." }
+    ]
+  },
+  {
+    "name": "EVEN",
+    "description": "Rounds away from zero to an even integer.",
+    "parameters": [{ "name": "number", "description": "Number to round." }]
+  },
+  {
+    "name": "EXACT",
+    "description": "Compares text with case preserved.",
+    "parameters": [{ "name": "text1", "description": "First string." }, { "name": "text2", "description": "String to compare." }]
+  },
+  { "name": "EXP", "description": "Raises the constant e to a power.", "parameters": [{ "name": "number", "description": "Exponent." }] },
+  { "name": "FALSE", "description": "Produces the logical value FALSE.", "parameters": [] },
+  {
+    "name": "FILTER",
+    "description": "Keeps rows or columns selected by a mask.",
+    "parameters": [
+      { "name": "array", "description": "Data to filter." },
+      { "name": "include", "description": "Logical values marking entries to keep." },
+      { "name": "if_empty", "description": "Fallback when nothing matches.", "optional": true }
+    ]
+  },
+  {
+    "name": "FIND",
+    "description": "Locates text with case-sensitive matching.",
+    "parameters": [
+      { "name": "text1", "description": "Text to find." },
+      { "name": "text2", "description": "Text to search." },
+      { "name": "number", "description": "First character position to examine.", "optional": true }
+    ]
+  },
+  {
+    "name": "FORMULATEXT",
+    "description": "Reads a formula as written in a cell.",
+    "parameters": [{ "name": "reference", "description": "Cell containing a formula." }]
+  },
+  {
+    "name": "FV",
+    "description": "Projects a balance after regular payments.",
+    "parameters": [
+      { "name": "rate", "description": "Interest per period." },
+      { "name": "nper", "description": "Payment count." },
+      { "name": "pmt", "description": "Payment per period." },
+      { "name": "pv", "description": "Opening balance.", "optional": true },
+      { "name": "type", "description": "Payment timing, 0 for end or 1 for start.", "optional": true }
+    ]
+  },
+  {
+    "name": "HLOOKUP",
+    "description": "Searches the first row and reads another row of the matching column.",
+    "parameters": [
+      { "name": "search_criterion", "description": "Key to find." },
+      { "name": "array", "description": "Lookup table." },
+      { "name": "index", "description": "Result row counting from 1." },
+      {
+        "name": "sort_order",
+        "description": "FALSE requires an exact match.",
+        "optional": true,
+        "values": [{ "value": "TRUE", "description": "Approximate match" }, { "value": "FALSE", "description": "Exact match" }]
+      }
+    ]
+  },
+  {
+    "name": "HOUR",
+    "description": "Extracts the hour of the day.",
+    "parameters": [{ "name": "time", "description": "Time or serial value." }]
+  },
+  {
+    "name": "IF",
+    "description": "Chooses between two results using a condition.",
+    "parameters": [
+      { "name": "logical_test", "description": "Condition to evaluate." },
+      { "name": "value_if_true", "description": "Result when true." },
+      { "name": "value_if_false", "description": "Result when false.", "optional": true }
+    ]
+  },
+  {
+    "name": "IFERROR",
+    "description": "Substitutes a fallback when an expression fails.",
+    "parameters": [{ "name": "value", "description": "Expression to try." }, { "name": "alternate", "description": "Result on error." }]
+  },
+  {
+    "name": "IFNA",
+    "description": "Substitutes a fallback for #N/A.",
+    "parameters": [
+      { "name": "value", "description": "Expression to try." },
+      { "name": "alternate", "description": "Result for a missing value." }
+    ]
+  },
+  {
+    "name": "IFS",
+    "description": "Uses the result paired with the first true test.",
+    "parameters": [
+      { "name": "logical_test1", "description": "First condition." },
+      { "name": "value_if_true1", "description": "Result for that condition." },
+      { "name": "logical_test2", "description": "Next condition.", "optional": true, "repeating": true },
+      { "name": "value_if_true2", "description": "Result for the next condition.", "optional": true, "repeating": true }
+    ]
+  },
+  {
+    "name": "INDEX",
+    "description": "Selects a position in an array or reference.",
+    "parameters": [
+      { "name": "reference", "description": "Source area or areas." },
+      { "name": "row", "description": "Row position." },
+      { "name": "column", "description": "Column position." },
+      { "name": "range", "description": "Area number for a multi-area reference.", "optional": true }
+    ]
+  },
+  {
+    "name": "INDIRECT",
+    "description": "Reads a cell reference from text.",
+    "parameters": [
+      { "name": "ref_text", "description": "Address written as text." },
+      { "name": "a1", "description": "TRUE selects A1 notation, FALSE selects R1C1.", "optional": true }
+    ]
+  },
+  {
+    "name": "INT",
+    "description": "Rounds down to the next integer at or below the input.",
+    "parameters": [{ "name": "number", "description": "Number to round." }]
+  },
+  {
+    "name": "INTERVAL",
+    "description": "Formats elapsed seconds as an interval.",
+    "parameters": [{ "name": "seconds", "description": "Duration in seconds." }]
+  },
+  {
+    "name": "ISBINARY",
+    "description": "Checks whether an input represents a binary number.",
+    "parameters": [{ "name": "value", "description": "Candidate binary digits." }]
+  },
+  {
+    "name": "ISBLANK",
+    "description": "Tests whether a cell is empty.",
+    "parameters": [{ "name": "value", "description": "Cell to inspect." }]
+  },
+  {
+    "name": "ISERR",
+    "description": "Recognizes errors other than #N/A.",
+    "parameters": [{ "name": "value", "description": "Expression to inspect." }]
+  },
+  {
+    "name": "ISERROR",
+    "description": "Recognizes any spreadsheet error.",
+    "parameters": [{ "name": "value", "description": "Expression to inspect." }]
+  },
+  {
+    "name": "ISEVEN",
+    "description": "Checks for an even integer part.",
+    "parameters": [{ "name": "value", "description": "Number to inspect." }]
+  },
+  {
+    "name": "ISFORMULA",
+    "description": "Checks whether a cell contains a formula.",
+    "parameters": [{ "name": "value", "description": "Cell to inspect." }]
+  },
+  {
+    "name": "ISLOGICAL",
+    "description": "Recognizes TRUE and FALSE values.",
+    "parameters": [{ "name": "value", "description": "Expression to inspect." }]
+  },
+  {
+    "name": "ISNA",
+    "description": "Checks specifically for the #N/A error.",
+    "parameters": [{ "name": "value", "description": "Expression to inspect." }]
+  },
+  {
+    "name": "ISNONTEXT",
+    "description": "Tests whether an input has a type other than text.",
+    "parameters": [{ "name": "value", "description": "Expression to inspect." }]
+  },
+  {
+    "name": "ISNUMBER",
+    "description": "Checks whether an input has numeric type.",
+    "parameters": [{ "name": "value", "description": "Expression to inspect." }]
+  },
+  {
+    "name": "ISODD",
+    "description": "Checks for an odd integer part.",
+    "parameters": [{ "name": "value", "description": "Number to inspect." }]
+  },
+  {
+    "name": "ISREF",
+    "description": "Tests whether an expression denotes a reference.",
+    "parameters": [{ "name": "value", "description": "Candidate reference." }]
+  },
+  {
+    "name": "ISTEXT",
+    "description": "Checks whether an input has text type.",
+    "parameters": [{ "name": "value", "description": "Expression to inspect." }]
+  },
+  {
+    "name": "LAMBDA",
+    "description": "Defines a function with named inputs.",
+    "parameters": [
+      { "name": "parameter", "description": "Names bound when the function is called.", "repeating": true },
+      { "name": "calculation", "description": "Expression to evaluate with those names." }
+    ]
+  },
+  {
+    "name": "LARGE",
+    "description": "Selects a value by rank from the top.",
+    "parameters": [
+      { "name": "range", "description": "Numeric data." },
+      { "name": "n", "description": "Rank starting at 1 for the maximum." }
+    ]
+  },
+  {
+    "name": "LEFT",
+    "description": "Takes characters from the beginning of a string.",
+    "parameters": [{ "name": "text", "description": "Source text." }, { "name": "number", "description": "Characters to keep." }]
+  },
+  {
+    "name": "LEN",
+    "description": "Counts characters including spaces.",
+    "parameters": [{ "name": "text", "description": "Text to measure." }]
+  },
+  {
+    "name": "LET",
+    "description": "Names intermediate calculations for use in an expression.",
+    "parameters": [
+      { "name": "name1", "description": "First local name." },
+      { "name": "name_value1", "description": "Value bound to that name." },
+      { "name": "name2", "description": "Next local name.", "repeating": true },
+      { "name": "name_value2", "description": "Value for the next name.", "repeating": true },
+      { "name": "calculation", "description": "Result using the local names." }
+    ]
+  },
+  {
+    "name": "LN",
+    "description": "Computes a logarithm in base e.",
+    "parameters": [{ "name": "number", "description": "Positive input." }]
+  },
+  {
+    "name": "LOG",
+    "description": "Computes a logarithm in a chosen base.",
+    "parameters": [
+      { "name": "number", "description": "Positive input." },
+      { "name": "base", "description": "Logarithm base.", "optional": true }
+    ]
+  },
+  {
+    "name": "LOG10",
+    "description": "Computes a base-ten logarithm.",
+    "parameters": [{ "name": "number", "description": "Positive input." }]
+  },
+  {
+    "name": "LOWER",
+    "description": "Converts letters to lowercase.",
+    "parameters": [{ "name": "text", "description": "Text to convert." }]
+  },
+  {
+    "name": "MATCH",
+    "description": "Finds the relative position of a lookup key.",
+    "parameters": [
+      { "name": "search_criterion", "description": "Key to find." },
+      { "name": "range", "description": "Row or column to search." },
+      {
+        "name": "type",
+        "description": "Use 0 for an exact match.",
+        "optional": true,
+        "values": [
+          { "value": "1", "description": "Less than" },
+          { "value": "0", "description": "Exact match" },
+          { "value": "-1", "description": "Greater than" }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "MAX",
+    "description": "Selects the greatest number.",
+    "parameters": [
+      { "name": "number1", "description": "First number or range." },
+      { "name": "number2", "description": "Additional inputs.", "optional": true, "repeating": true }
+    ]
+  },
+  {
+    "name": "MAXIFS",
+    "description": "Selects the greatest value meeting every condition.",
+    "parameters": [
+      { "name": "max_range", "description": "Candidate values." },
+      { "name": "criteria_range1", "description": "First range to test." },
+      { "name": "criteria1", "description": "First condition." },
+      { "name": "criteria_range2", "description": "Another range to test.", "optional": true, "repeating": true },
+      { "name": "criteria2", "description": "Condition for that range.", "optional": true, "repeating": true }
+    ]
+  },
+  {
+    "name": "MEDIAN",
+    "description": "Finds the middle of the sorted values.",
+    "parameters": [
+      { "name": "number1", "description": "First number or range." },
+      { "name": "number2", "description": "Additional inputs.", "optional": true, "repeating": true }
+    ]
+  },
+  {
+    "name": "MID",
+    "description": "Extracts a run of characters.",
+    "parameters": [
+      { "name": "text", "description": "Source text." },
+      { "name": "start", "description": "First position, counting from 1." },
+      { "name": "length", "description": "Characters to take.", "optional": true }
+    ]
+  },
+  {
+    "name": "MIN",
+    "description": "Selects the least number.",
+    "parameters": [
+      { "name": "number1", "description": "First number or range." },
+      { "name": "number2", "description": "Additional inputs.", "optional": true, "repeating": true }
+    ]
+  },
+  {
+    "name": "MINIFS",
+    "description": "Selects the least value meeting every condition.",
+    "parameters": [
+      { "name": "min_range", "description": "Candidate values." },
+      { "name": "criteria_range1", "description": "First range to test." },
+      { "name": "criteria1", "description": "First condition." },
+      { "name": "criteria_range2", "description": "Another range to test.", "optional": true, "repeating": true },
+      { "name": "criteria2", "description": "Condition for that range.", "optional": true, "repeating": true }
+    ]
+  },
+  {
+    "name": "MINUTE",
+    "description": "Extracts the minute within the hour.",
+    "parameters": [{ "name": "time", "description": "Time or serial value." }]
+  },
+  {
+    "name": "MOD",
+    "description": "Computes a remainder using the sign of the divisor.",
+    "parameters": [{ "name": "dividend", "description": "Number to divide." }, { "name": "divisor", "description": "Number to divide by." }]
+  },
+  {
+    "name": "MONTH",
+    "description": "Extracts the month, counting January as 1.",
+    "parameters": [{ "name": "number", "description": "Date or serial value." }]
+  },
+  {
+    "name": "MROUND",
+    "description": "Rounds to the nearest multiple of a step.",
+    "parameters": [
+      { "name": "number", "description": "Input to round." },
+      { "name": "base", "description": "Step between allowed results." }
+    ]
+  },
+  {
+    "name": "NETWORKDAYS",
+    "description": "Counts working days including eligible endpoints.",
+    "parameters": [
+      { "name": "date1", "description": "Start of the interval." },
+      { "name": "date2", "description": "End of the interval." },
+      { "name": "holidays", "description": "Extra dates to exclude.", "optional": true }
+    ]
+  },
+  {
+    "name": "NOT",
+    "description": "Reverses a logical value.",
+    "parameters": [{ "name": "logicalvalue", "description": "Condition to invert." }]
+  },
+  { "name": "NOW", "description": "Reads the current date and time.", "parameters": [] },
+  {
+    "name": "NPER",
+    "description": "Finds how many payment periods a balance requires.",
+    "parameters": [
+      { "name": "rate", "description": "Interest per period." },
+      { "name": "pmt", "description": "Regular payment." },
+      { "name": "pv", "description": "Opening balance." },
+      { "name": "fv", "description": "Target balance.", "optional": true },
+      { "name": "type", "description": "Payment timing, 0 for end or 1 for start.", "optional": true }
+    ]
+  },
+  {
+    "name": "NPV",
+    "description": "Discounts regularly spaced cash flows to the present.",
+    "parameters": [
+      { "name": "rate", "description": "Discount rate per period." },
+      { "name": "value1", "description": "First cash flow or range." },
+      { "name": "value2", "description": "Later cash flows in order.", "optional": true, "repeating": true }
+    ]
+  },
+  {
+    "name": "ODD",
+    "description": "Rounds away from zero to an odd integer.",
+    "parameters": [{ "name": "number", "description": "Number to round." }]
+  },
+  {
+    "name": "OFFSET",
+    "description": "Builds a reference relative to a starting range.",
+    "parameters": [
+      { "name": "reference", "description": "Starting reference." },
+      { "name": "rows", "description": "Row offset, positive down." },
+      { "name": "columns", "description": "Column offset, positive right." },
+      { "name": "height", "description": "Rows in the result." },
+      { "name": "width", "description": "Columns in the result." }
+    ]
+  },
+  {
+    "name": "OR",
+    "description": "Tests whether any condition holds.",
+    "parameters": [
+      { "name": "logicalvalue1", "description": "First test." },
+      { "name": "logicalvalue2", "description": "Further tests.", "optional": true, "repeating": true }
+    ]
+  },
+  { "name": "PI", "description": "Gives the ratio of a circle’s circumference to its diameter.", "parameters": [] },
+  {
+    "name": "PMT",
+    "description": "Computes a level payment for a fixed interest rate.",
+    "parameters": [
+      { "name": "rate", "description": "Interest per period." },
+      { "name": "nper", "description": "Payment count." },
+      { "name": "pv", "description": "Opening balance." },
+      { "name": "fv", "description": "Target balance.", "optional": true },
+      { "name": "type", "description": "Payment timing, 0 for end or 1 for start.", "optional": true }
+    ]
+  },
+  {
+    "name": "POWER",
+    "description": "Raises a number to a power.",
+    "parameters": [{ "name": "base", "description": "Number to raise." }, { "name": "exponent", "description": "Power to apply." }]
+  },
+  {
+    "name": "PPMT",
+    "description": "Finds the principal portion of one payment.",
+    "parameters": [
+      { "name": "rate", "description": "Interest per period." },
+      { "name": "per", "description": "Period to inspect." },
+      { "name": "nper", "description": "Total payment periods." },
+      { "name": "pv", "description": "Opening balance." },
+      { "name": "fv", "description": "Target balance.", "optional": true },
+      { "name": "type", "description": "Payment timing, 0 for end or 1 for start.", "optional": true }
+    ]
+  },
+  {
+    "name": "PRODUCT",
+    "description": "Multiplies the numeric inputs.",
+    "parameters": [
+      { "name": "number1", "description": "First factor or range." },
+      { "name": "number2", "description": "Further factors.", "optional": true, "repeating": true }
+    ]
+  },
+  {
+    "name": "PROPER",
+    "description": "Capitalizes the start of each word.",
+    "parameters": [{ "name": "text", "description": "Text to convert." }]
+  },
+  {
+    "name": "PV",
+    "description": "Discounts a stream of regular payments to its present value.",
+    "parameters": [
+      { "name": "rate", "description": "Interest per period." },
+      { "name": "nper", "description": "Payment count." },
+      { "name": "pmt", "description": "Regular payment." },
+      { "name": "fv", "description": "Final balance.", "optional": true },
+      { "name": "type", "description": "Payment timing, 0 for end or 1 for start.", "optional": true }
+    ]
+  },
+  {
+    "name": "QUOTIENT",
+    "description": "Divides two numbers and discards the fractional part.",
+    "parameters": [{ "name": "dividend", "description": "Number to divide." }, { "name": "divisor", "description": "Number to divide by." }]
+  },
+  { "name": "RAND", "description": "Draws a random number from zero up to but excluding one.", "parameters": [] },
+  {
+    "name": "RANDBETWEEN",
+    "description": "Draws a random integer within inclusive limits.",
+    "parameters": [
+      { "name": "lower", "description": "Smallest possible result." },
+      { "name": "upper", "description": "Largest possible result." }
+    ]
+  },
+  {
+    "name": "RATE",
+    "description": "Solves for the interest rate per payment period.",
+    "parameters": [
+      { "name": "nper", "description": "Payment count." },
+      { "name": "pmt", "description": "Regular payment." },
+      { "name": "pv", "description": "Opening balance." },
+      { "name": "fv", "description": "Final balance.", "optional": true },
+      { "name": "type", "description": "Payment timing, 0 for end or 1 for start.", "optional": true },
+      { "name": "guess", "description": "Initial estimate of the rate.", "optional": true }
+    ]
+  },
+  {
+    "name": "REPLACE",
+    "description": "Replaces characters at a specified position.",
+    "parameters": [
+      { "name": "text", "description": "Original text." },
+      { "name": "start", "description": "First position to replace." },
+      { "name": "length", "description": "Characters to remove." },
+      { "name": "new_text", "description": "Text to insert." }
+    ]
+  },
+  {
+    "name": "REPT",
+    "description": "Makes consecutive copies of a string.",
+    "parameters": [{ "name": "text", "description": "Text to repeat." }, { "name": "number", "description": "Number of copies." }]
+  },
+  {
+    "name": "RIGHT",
+    "description": "Takes characters from the end of a string.",
+    "parameters": [
+      { "name": "text", "description": "Source text." },
+      { "name": "number", "description": "Characters to keep.", "optional": true }
+    ]
+  },
+  {
+    "name": "ROUND",
+    "description": "Rounds to the nearest value at the chosen precision.",
+    "parameters": [
+      { "name": "number", "description": "Number to round." },
+      { "name": "count", "description": "Decimal places, negative for positions left of the decimal point.", "optional": true }
+    ]
+  },
+  {
+    "name": "ROUNDDOWN",
+    "description": "Rounds toward zero.",
+    "parameters": [
+      { "name": "number", "description": "Number to round." },
+      { "name": "count", "description": "Decimal places to retain.", "optional": true }
+    ]
+  },
+  {
+    "name": "ROUNDUP",
+    "description": "Rounds away from zero.",
+    "parameters": [
+      { "name": "number", "description": "Number to round." },
+      { "name": "count", "description": "Decimal places to retain.", "optional": true }
+    ]
+  },
+  {
+    "name": "ROW",
+    "description": "Finds the row number, counting from 1.",
+    "parameters": [{ "name": "Reference", "description": "Cell or range to inspect.", "optional": true }]
+  },
+  {
+    "name": "ROWS",
+    "description": "Measures the height of an array in rows.",
+    "parameters": [{ "name": "array", "description": "Array or range to measure." }]
+  },
+  {
+    "name": "SEARCH",
+    "description": "Locates text without distinguishing case.",
+    "parameters": [
+      { "name": "search_for", "description": "Text to find." },
+      { "name": "text_to_search", "description": "Text to search." },
+      { "name": "starting_at", "description": "First character position to examine.", "optional": true }
+    ]
+  },
+  {
+    "name": "SECOND",
+    "description": "Extracts the second within the minute.",
+    "parameters": [{ "name": "time", "description": "Time or serial value." }]
+  },
+  {
+    "name": "SMALL",
+    "description": "Selects a value by rank from the bottom.",
+    "parameters": [
+      { "name": "range", "description": "Numeric data." },
+      { "name": "n", "description": "Rank starting at 1 for the minimum." }
+    ]
+  },
+  {
+    "name": "SORT",
+    "description": "Reorders an array by a selected row or column.",
+    "parameters": [
+      { "name": "array", "description": "Data to sort." },
+      { "name": "sort_index", "description": "Position of the sort key.", "optional": true },
+      { "name": "sort_order", "description": "Direction of the sort.", "optional": true },
+      { "name": "by_col", "description": "TRUE sorts columns instead of rows.", "optional": true }
+    ]
+  },
+  {
+    "name": "SQRT",
+    "description": "Finds the nonnegative square root.",
+    "parameters": [{ "name": "number", "description": "Number at least zero." }]
+  },
+  {
+    "name": "STDEV",
+    "description": "Estimates standard deviation from a sample.",
+    "parameters": [
+      { "name": "value1", "description": "First observation or range." },
+      { "name": "value2", "description": "Further observations.", "optional": true, "repeating": true }
+    ]
+  },
+  {
+    "name": "SUBSTITUTE",
+    "description": "Replaces matching text in a string.",
+    "parameters": [
+      { "name": "text", "description": "Original text." },
+      { "name": "old_text", "description": "Text to find." },
+      { "name": "new_text", "description": "Replacement text." },
+      { "name": "occurence", "description": "Match number to replace, or omit for all matches.", "optional": true }
+    ]
+  },
+  {
+    "name": "SUM",
+    "description": "Adds numbers and numeric cells.",
+    "parameters": [
+      { "name": "value1", "description": "First number or range." },
+      { "name": "value2", "description": "More numbers or ranges to add.", "optional": true, "repeating": true }
+    ]
+  },
+  {
+    "name": "SUMIF",
+    "description": "Adds values whose corresponding cells pass a test.",
+    "parameters": [
+      { "name": "range", "description": "Cells to test." },
+      { "name": "criteria", "description": "Match condition." },
+      { "name": "sum_range", "description": "Cells to add at matching positions.", "optional": true }
+    ]
+  },
+  {
+    "name": "SUMIFS",
+    "description": "Adds values that pass all the specified tests.",
+    "parameters": [
+      { "name": "sum_range", "description": "Cells to add." },
+      { "name": "criterion_range1", "description": "First range to test." },
+      { "name": "criterion1", "description": "First condition." },
+      { "name": "criterion_range2", "description": "Next range to test.", "optional": true, "repeating": true },
+      { "name": "criterion2", "description": "Condition for that range.", "optional": true, "repeating": true }
+    ]
+  },
+  {
+    "name": "SUMPRODUCT",
+    "description": "Multiplies corresponding entries and adds the products.",
+    "parameters": [
+      { "name": "array1", "description": "First array of factors." },
+      { "name": "array2", "description": "Further arrays of the same shape.", "optional": true, "repeating": true }
+    ]
+  },
+  {
+    "name": "SWITCH",
+    "description": "Compares an expression with cases and selects the first matching result.",
+    "parameters": [
+      { "name": "expression1", "description": "Expression to compare." },
+      { "name": "value1", "description": "First comparison value." },
+      { "name": "expression2", "description": "Result for a match.", "optional": true, "repeating": true },
+      { "name": "value2", "description": "Further cases and results or a fallback.", "optional": true, "repeating": true }
+    ]
+  },
+  {
+    "name": "T",
+    "description": "Keeps text and converts other ordinary values to empty text.",
+    "parameters": [{ "name": "value", "description": "Input to inspect." }]
+  },
+  {
+    "name": "TEXT",
+    "description": "Renders a number with a formatting pattern.",
+    "parameters": [{ "name": "number", "description": "Number or date to display." }, { "name": "format", "description": "Format code." }]
+  },
+  {
+    "name": "TEXTJOIN",
+    "description": "Combines text with a separator between items.",
+    "parameters": [
+      { "name": "delimiter", "description": "Separator to insert." },
+      { "name": "ignore_empty", "description": "TRUE skips empty cells." },
+      { "name": "text1", "description": "Initial text or range." },
+      { "name": "text2", "description": "More text or ranges.", "optional": true, "repeating": true }
+    ]
+  },
+  {
+    "name": "TIME",
+    "description": "Builds a time from three components.",
+    "parameters": [
+      { "name": "hour", "description": "Hours." },
+      { "name": "minute", "description": "Minutes." },
+      { "name": "second", "description": "Seconds." }
+    ]
+  },
+  { "name": "TODAY", "description": "Reads the current date without a time.", "parameters": [] },
+  {
+    "name": "TRIM",
+    "description": "Removes extra spaces around and between words.",
+    "parameters": [{ "name": "text", "description": "Text to clean." }]
+  },
+  { "name": "TRUE", "description": "Produces the logical value TRUE.", "parameters": [] },
+  {
+    "name": "TRUNC",
+    "description": "Drops digits beyond a chosen precision.",
+    "parameters": [
+      { "name": "number", "description": "Number to shorten." },
+      { "name": "count", "description": "Decimal places to retain.", "optional": true }
+    ]
+  },
+  {
+    "name": "UNIQUE",
+    "description": "Filters an array for distinct entries.",
+    "parameters": [
+      { "name": "array", "description": "Data to compare." },
+      { "name": "by_col", "description": "TRUE compares columns instead of rows.", "optional": true },
+      { "name": "exactly_once", "description": "TRUE keeps only entries seen once.", "optional": true }
+    ]
+  },
+  {
+    "name": "UPPER",
+    "description": "Converts letters to uppercase.",
+    "parameters": [{ "name": "text", "description": "Text to convert." }]
+  },
+  {
+    "name": "VLOOKUP",
+    "description": "Searches the first column and reads another column of the matching row.",
+    "parameters": [
+      { "name": "search_criterion", "description": "Key to find." },
+      { "name": "array", "description": "Lookup table." },
+      { "name": "index", "description": "Result column counting from 1." },
+      {
+        "name": "sort_order",
+        "description": "FALSE requires an exact match.",
+        "optional": true,
+        "values": [{ "value": "TRUE", "description": "Approximate match" }, { "value": "FALSE", "description": "Exact match" }]
+      }
+    ]
+  },
+  {
+    "name": "WEEKDAY",
+    "description": "Finds a date’s position in the week.",
+    "parameters": [
+      { "name": "date", "description": "Date to inspect." },
+      { "name": "type", "description": "Weekday numbering convention.", "optional": true }
+    ]
+  },
+  {
+    "name": "WEEKNUM",
+    "description": "Finds a date’s week number within the year.",
+    "parameters": [
+      { "name": "date", "description": "Date to inspect." },
+      { "name": "type", "description": "Week numbering convention.", "optional": true }
+    ]
+  },
+  {
+    "name": "WORKDAY",
+    "description": "Moves a date by a number of working days.",
+    "parameters": [
+      { "name": "start", "description": "Starting date." },
+      { "name": "num_days", "description": "Working-day offset." },
+      { "name": "holidays", "description": "Additional dates to skip.", "optional": true }
+    ]
+  },
+  {
+    "name": "XLOOKUP",
+    "description": "Searches one array and reads the corresponding entry in another.",
+    "parameters": [
+      { "name": "lookup_value", "description": "Key to find." },
+      { "name": "lookup_array", "description": "Array of keys." },
+      { "name": "return_array", "description": "Matching result array." },
+      { "name": "if_not_found", "description": "Fallback if the key is absent.", "optional": true },
+      { "name": "match_mode", "description": "Rule for comparing keys.", "optional": true },
+      { "name": "search_mode", "description": "Direction or algorithm for the search.", "optional": true }
+    ]
+  },
+  {
+    "name": "XOR",
+    "description": "Checks whether an odd number of inputs are true.",
+    "parameters": [
+      { "name": "logicalvalue1", "description": "First test." },
+      { "name": "logicalvalue2", "description": "Further tests.", "optional": true, "repeating": true }
+    ]
+  },
+  {
+    "name": "YEAR",
+    "description": "Extracts the calendar year.",
+    "parameters": [{ "name": "number", "description": "Date or serial value." }]
+  },
+  {
+    "name": "YEARFRAC",
+    "description": "Measures an interval in fractional years.",
+    "parameters": [
+      { "name": "start", "description": "Start of the interval." },
+      { "name": "end", "description": "End of the interval." },
+      { "name": "format", "description": "Day-count convention.", "optional": true }
+    ]
+  }
+]

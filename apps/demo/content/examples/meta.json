@@ -1,0 +1,20 @@
+{
+  "pages": [
+    "---Basics---",
+    "formula-bar",
+    "in-cell",
+    "cell-modes",
+    "---Engines---",
+    "hyperformula",
+    "ironcalc",
+    "---Customization---",
+    "functions",
+    "theming",
+    "react",
+    "---Integration---",
+    "server-completion",
+    "parameter-hints",
+    "lint",
+    "formula-check"
+  ]
+}

@@ -1,0 +1,17 @@
+---
+title: Server Completion
+description: Names from a server, completed only where an operand can go.
+---
+
+import { CompletionDemo } from "../../demos";
+import serverNames from "@/examples/server-names.ts?raw";
+
+Some names a formula can use, such as a workbook's defined names, live on a server. This example shows how to complete them alongside the functions.
+
+Put the cursor after `Re` and keep typing to see the server's names in the completion list.
+
+<CompletionDemo />
+
+Language data on [`spreadsheetLanguage`](/docs/#codemirror-spreadsheet.spreadsheetLanguage) applies to every dialect. [`ifOperand`](/docs/#codemirror-spreadsheet.ifOperand) runs the source only where an operand can go, such as after `=`, `(` or an operator. `fetchNames` stands for your server's call, which is aborted when completion moves on.
+
+<Code title="server-names.ts" code={serverNames} />

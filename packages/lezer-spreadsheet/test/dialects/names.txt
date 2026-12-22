@@ -1,0 +1,39 @@
+# Booleans as the dialect names them
+
+=SE(verdadeiro,TRUE,falso)
+
+==>
+
+Formula(FunctionCall(Function,ArgList(Boolean,Separator,Boolean,Separator,Boolean)))
+
+# A function the dialect lacks is a user's
+
+=tarih(MYFN(1))
+
+==>
+
+Formula(FunctionCall(Function,ArgList(FunctionCall(UserFunction,ArgList(Number)))))
+
+# A reference function's call is a range's end
+
+=MYREF(1):B2+IF(1,A1,B1)
+
+==>
+
+Formula(BinaryExpression(RangeReference(RefFunctionCall(RefFunction,ArgList(Number)),Cell),ArithOp,FunctionCall(UserFunction,ArgList(Number,Separator,Cell,Separator,Cell))))
+
+# Any function is called across spaces where no space intersects
+
+=SUM (1)+Sales (B:B)
+
+==>
+
+Formula(BinaryExpression(FunctionCall(Function,ArgList(Number)),ArithOp,FunctionCall(UserFunction,ArgList(ColumnRange(Column,Column)))))
+
+# A newer function behind the prefix a file writes
+
+=_xlfn.XLOOKUP(1,A1,B1)+_xlfn._xlws.FILTER(A1,1)
+
+==>
+
+Formula(BinaryExpression(RefFunctionCall(RefFunction,ArgList(Number,Separator,Cell,Separator,Cell)),ArithOp,FunctionCall(Function,ArgList(Cell,Separator,Number))))

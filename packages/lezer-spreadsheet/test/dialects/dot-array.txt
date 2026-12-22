@@ -1,0 +1,23 @@
+# A sheet's name and a field may have dots outside an array
+
+=Q.1!A1+A2.Price
+
+==>
+
+Formula(BinaryExpression(QualifiedReference(SheetName,Cell),ArithOp,FieldAccess(Cell,FieldName)))
+
+# The dot separates an array's values
+
+={1,5.2;3.4}
+
+==>
+
+Formula(ArrayConstant(Number,Separator,Number,RowSeparator,Number,Separator,Number))
+
+# The dot is part of a name and a field in a call or parentheses in an array
+
+={SUM(Tax.Rate);(A2.Price)}
+
+==>
+
+Formula(ArrayConstant(FunctionCall(Function,ArgList(Name)),RowSeparator,ParenthesizedExpression(FieldAccess(Cell,FieldName))))

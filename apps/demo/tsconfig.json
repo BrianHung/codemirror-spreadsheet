@@ -1,0 +1,17 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "types": ["node", "mdx", "@brianhung/docs-ui/env"],
+    "plugins": [{ "name": "next" }],
+    "paths": {
+      "codemirror-spreadsheet": ["../../packages/codemirror-spreadsheet/src/index.ts"],
+      "lezer-spreadsheet": ["../../packages/lezer-spreadsheet/src/index.ts"],
+      "spreadsheet-formula-check": ["../../packages/spreadsheet-formula-check/src/index.ts"],
+      "collections/*": ["./.source/*"],
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": ["next-env.d.ts", "src", "content", "e2e", "scripts", "*.ts", ".next/types/**/*.ts", ".source/**/*.ts"]
+}

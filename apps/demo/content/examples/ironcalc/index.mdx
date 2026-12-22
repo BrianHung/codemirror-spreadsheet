@@ -1,0 +1,29 @@
+---
+title: IronCalc
+description: A grid computed by IronCalc, which runs as WebAssembly.
+---
+
+import { EngineDemo } from "../../demos";
+import ironcalc from "@/examples/ironcalc.ts?raw";
+import entry from "@/examples/ironcalc-entry.ts?raw";
+import cells from "@/examples/ironcalc-cells.ts?raw";
+
+[IronCalc](https://www.ironcalc.com/) is a spreadsheet engine that runs as WebAssembly. This example shows how to use it in place of the workbook in the [formula bar](/examples/formula-bar/) example.
+
+Change a number in the Sales column to see the profits and totals recompute.
+
+<EngineDemo engine="ironcalc" />
+
+IronCalc doesn't list its functions, so their names are kept in a JSON file.
+
+<PackageManagers install="@ironcalc/wasm" />
+
+<Code title="ironcalc.ts" code={ironcalc} />
+
+Each commit goes to `setUserInput`, and `evaluate` recomputes the workbook. IronCalc counts rows and columns from one, so the code adds one to the grid's positions.
+
+<Code title="ironcalc-entry.ts" code={entry} />
+
+The grid shows each cell's formatted value. The formula bar shows its content.
+
+<Code title="ironcalc-cells.ts" code={cells} />

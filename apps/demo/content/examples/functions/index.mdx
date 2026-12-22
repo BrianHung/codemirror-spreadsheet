@@ -1,0 +1,54 @@
+---
+title: Functions and Locales
+description: Function metadata and translations.
+---
+
+import { FunctionsDemo } from "../../demos";
+import functionList from "@/examples/function-list.ts?raw";
+import functions from "@/examples/functions.ts?raw";
+import values from "@/examples/values.ts?raw";
+import locales from "@/examples/locales.ts?raw";
+import german from "@/examples/german.ts?raw";
+
+The editor completes the functions its dialect lists and shows their parameters as the cursor moves through a call. This example shows how to write that list or build it from your engine, describe the values a parameter takes, and translate function names.
+
+The editor below uses the Portuguese dialect from [Locales](#locales) and shows its formula in English underneath. Edit the formula to see the translation change.
+
+<FunctionsDemo />
+
+## Listing Functions
+
+A dialect's `functions` describe each function and its parameters. A function marked [`userDefined`](/docs/#codemirror-spreadsheet.FunctionSpec.userDefined) parses as a `UserFunction`, like an unknown name. Its "Learn more" link opens its [`helpUrl`](/docs/#codemirror-spreadsheet.FunctionSpec.helpUrl).
+
+<Code title="function-list.ts" code={functionList} />
+
+To build the list from your engine, start from the names it reports. Here each HyperFormula function gets the description and parameters stored in `functions.json`:
+
+```json title="functions.json"
+[
+  {"name":"ABS","description":"Measures distance from zero.","parameters":[{"name":"number","description":"Signed input."}]},
+  {"name":"AND","description":"Tests whether every condition holds.","parameters":[{"name":"logical1","description":"First test."},{"name":"logical2","description":"Further tests.","optional":true,"repeating":true}]}
+]
+```
+
+<PackageManagers install="hyperformula" />
+
+<Code title="functions.ts" code={functions} />
+
+## Parameter Values
+
+The editor completes a parameter's [`values`](/docs/#codemirror-spreadsheet.ParameterSpec.values) in its argument, each with an optional description. [`boost`](/docs/#codemirror-spreadsheet.FunctionSpec.boost), from -99 to 99, ranks a function higher or lower in the completion list.
+
+<Code title="values.ts" code={values} />
+
+## Locales
+
+A dialect's `translations` map English names of functions, booleans, errors and table items to local ones. The code below uses HyperFormula's language pack. The live example defines a few translations directly. [`commaDecimalSeparators`](/docs/#lezer-spreadsheet.commaDecimalSeparators) writes `1,5` and separates arguments with `;`. [`translateFormula`](/docs/#codemirror-spreadsheet.translateFormula) translates a formula between English and a dialect's locale, and takes the dialect's `config`, not its spec.
+
+<PackageManagers install="lezer-spreadsheet" />
+
+<Code title="locales.ts" code={locales} />
+
+`translations` can also be written by hand. Here the workbook stores English, and a German dialect shows `SUMME` for `SUM` with a decimal comma. If `translateFormula` can't write an entry in English, as with `=SUMME(1.5)`, `refuse` keeps the entry open and explains why with [`setDiagnostics`](https://codemirror.net/docs/ref/#lint.setDiagnostics).
+
+<Code title="german.ts" code={german} />

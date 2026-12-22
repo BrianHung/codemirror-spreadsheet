@@ -1,0 +1,116 @@
+---
+title: CodeMirror Spreadsheet
+description: A CodeMirror 6 formula editor that points, completes and edits like Excel, Google Sheets and Apple Numbers.
+---
+
+import * as api from "@/docs/api";
+import { Usage } from "@/docs/usage";
+import { FormulaDemo } from "./demos";
+import parse from "@/examples/parse.ts?raw";
+import dialect from "@/examples/dialect.ts?raw";
+
+<FormulaDemo />
+
+## Installation
+
+<PackageManagers install="codemirror-spreadsheet codemirror-parameter-hints @codemirror/autocomplete @codemirror/commands @codemirror/language @codemirror/state @codemirror/view" />
+
+You provide the `EditorView` and the grid.
+
+## Usage
+
+<Usage />
+
+Type `=SUM` and press Enter or Tab to insert `SUM(`. Without a selected completion, Enter saves the formula. Escape restores the saved text. Typed brackets pair automatically. Uncheck **Close brackets** to try editing without pairing.
+
+- [`spreadsheet()`](/docs/#codemirror-spreadsheet.spreadsheet) supplies the language, completions and parameter hints.
+- [`needsFormulaRefresh`](/docs/#codemirror-spreadsheet.needsFormulaRefresh) tells `signatureHelp()` when to refresh.
+- [`formulaContext`](/docs/#codemirror-spreadsheet.formulaContext) supplies the sheets and names to complete.
+- [`referenceHighlighting()`](/docs/#codemirror-spreadsheet.referenceHighlighting) colors references, and a [`HighlightStyle`](https://codemirror.net/docs/ref/#language.HighlightStyle) colors the syntax.
+
+List `pointing()` before `autocompletion()` so its keys run first. Parameter hints' keys run after both.
+
+The dialect supplies syntax and key bindings; your app supplies the functions. Use `GoogleSheets.spec` or `Numbers.spec` in place of `Excel.spec`. To switch at runtime, reconfigure every view that shows the formula:
+
+<Code title="dialect.ts" code={dialect} />
+
+## Integration
+
+To connect the editor to a grid, your app provides:
+
+- `commit`, `cancel` and `navigate`, passed to `pointing()`, which store the entry, discard it and move the active cell.
+- `formulaContext`: the active cell and its sheet, and the sheets, names and tables a formula can refer to.
+- Clicks and drags on the grid, passed to `clickCell`.
+- Outlines of the formula's references on the grid, from `formulaReferences` and `referenceColor`.
+- A new state for each cell, so each entry starts in ready mode with its own undo history.
+
+## Packages
+
+- [`codemirror-spreadsheet`](/docs/#codemirror-spreadsheet): the editor, with dialects for Excel, Google Sheets and Numbers.
+- [`lezer-spreadsheet`](/docs/#lezer-spreadsheet): the grammar and parser, which runs without CodeMirror.
+- [`codemirror-parameter-hints`](https://parameter-hints.brianhung.me): parameter hints for any CodeMirror language.
+- [`spreadsheet-formula-check`](/docs/#spreadsheet-formula-check): checks formulas and .xlsx files without evaluating them, from code, the command line or an MCP server. See the [formula checks](/examples/formula-check/) example.
+
+## Parser
+
+<PackageManagers install="lezer-spreadsheet" />
+
+<Code title="parse.ts" code={parse} />
+
+The [`lezer-spreadsheet` reference](/docs/#lezer-spreadsheet) documents the dialects and the helpers that read and write cells.
+
+## Examples
+
+The [examples](/examples/) show the editor in a [formula bar](/examples/formula-bar/) and [in a cell](/examples/in-cell/), with [HyperFormula](/examples/hyperformula/) or [IronCalc](/examples/ironcalc/) as the engine. Others customize functions, locales, themes and keys, and add completion and linting from your own code.
+
+## API Reference
+
+The [`codemirror-spreadsheet` reference](/docs/#codemirror-spreadsheet) documents each export and its options.
+
+### Setup
+
+<AttrTable head={["Export", ""]} rows={api.setup} />
+
+### Dialects
+
+<AttrTable head={["Export", ""]} rows={api.dialects} />
+
+### Pointing
+
+<AttrTable head={["Export", ""]} rows={api.pointing} />
+
+### Keymaps
+
+<AttrTable head={["Export", ""]} rows={api.keymaps} />
+
+### Commands
+
+<AttrTable head={["Export", ""]} rows={api.commands} />
+
+### State
+
+<AttrTable head={["Export", ""]} rows={api.state} />
+
+### References
+
+<AttrTable head={["Export", ""]} rows={api.references} />
+
+### Split View
+
+<AttrTable head={["Export", ""]} rows={api.splitView} />
+
+### Completion and Linting
+
+<AttrTable head={["Export", ""]} rows={api.completionAndLinting} />
+
+### Translation
+
+<AttrTable head={["Export", ""]} rows={api.translation} />
+
+### Brackets
+
+<AttrTable head={["Export", ""]} rows={api.brackets} />
+
+## Licenses
+
+The editor packages use the MIT license. The live grids use IronCalc. See the [dependency notices](/licenses.txt), including IronCalc’s third-party notices.

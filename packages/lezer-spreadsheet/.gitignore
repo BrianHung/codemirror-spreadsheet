@@ -1,0 +1,9 @@
+/node_modules/
+/src/parser.*
+/dist/*
+.tern-*
+.rpt2_cache
+/test/corpus/*.gz
+!/test/corpus/enron.txt.gz
+!/test/corpus/euses.txt.gz
+/test/corpus/malformed.txt

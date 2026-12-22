@@ -1,0 +1,23 @@
+# A larger grid
+
+=ZZZ1
+
+==>
+
+Formula(Cell)
+
+# A slash or colon in a quoted sheet name
+
+='Q1/Q2'!A1+'Q1:Q2'!A1
+
+==>
+
+Formula(BinaryExpression(QualifiedReference(SheetName,Cell),ArithOp,QualifiedReference(SheetName,Cell)))
+
+# @ starts no formula where it is no operator {"top": "CellContent"}
+
+@john
+
+==>
+
+CellContent(Text)

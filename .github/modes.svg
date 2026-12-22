@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" width="1000" height="620">
+<title>Formula editor modes and transitions</title>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#111"/></marker>
+<marker id="ad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#888"/></marker>
+<style>.line{fill:none;stroke:#111;stroke-width:1.4}.dash{fill:none;stroke:#888;stroke-width:1.3;stroke-dasharray:6 5}.state{fill:#fff;stroke:#111;stroke-width:1.8}.name{font:500 17px Helvetica,Arial,sans-serif;fill:#111}.lbl{font:13px Helvetica,Arial,sans-serif;fill:#222}</style>
+</defs>
+<rect width="1000" height="620" fill="#fff"/>
+<path d="M192.7 259.4 Q327.9 225.8 433.6 139.7" class="line" marker-end="url(#a)"/>
+<path d="M426.0 111.9 Q274.2 118.4 179.8 233.7" class="dash" marker-end="url(#ad)"/>
+<path d="M184.1 297.8 Q292.1 385.8 424.4 418.7" class="line" marker-end="url(#a)"/>
+<path d="M442.1 396.0 Q345.8 278.4 197.0 272.0" class="dash" marker-end="url(#ad)"/>
+<path d="M504.1 137.8 Q612.1 225.8 744.4 258.7" class="line" marker-end="url(#a)"/>
+<path d="M755.9 242.2 Q647.9 154.2 515.6 121.3" class="line" marker-end="url(#a)"/>
+<path d="M461.9 153.2 Q440.0 270.0 461.3 383.8" class="line" marker-end="url(#a)"/>
+<path d="M478.1 386.8 Q500.0 270.0 478.7 156.2" class="line" marker-end="url(#a)"/>
+<path d="M747.3 280.6 Q612.1 314.2 506.4 400.3" class="line" marker-end="url(#a)"/>
+<path d="M512.7 419.4 Q647.9 385.8 753.6 299.7" class="line" marker-end="url(#a)"/>
+<path d="M767.3 307.7 Q470.0 800.0 174.3 310.2" class="dash" marker-end="url(#ad)"/>
+<path d="M828.6 248.9 C920 200 920 340 831.2 292.5" class="line" marker-end="url(#a)"/>
+<circle cx="40" cy="270" r="6" fill="#111"/><path d="M46 270 L103 270" class="line" marker-end="url(#a)"/>
+<path d="M720 590 L770 590" class="dash"/><text x="782" y="594.5" class="lbl">Enter, Tab, Escape</text>
+<rect x="301.7" y="203.7" width="37.6" height="18" rx="4" fill="#fff"/><text x="320.5" y="217.2" text-anchor="middle" class="lbl">type</text>
+<rect x="234.5" y="363.0" width="127.3" height="18" rx="4" fill="#fff"/><text x="298.2" y="376.5" text-anchor="middle" class="lbl">F2, click in text</text>
+<rect x="533.8" y="203.0" width="168.7" height="18" rx="4" fill="#fff"/><text x="618.2" y="216.5" text-anchor="middle" class="lbl">arrow key, click a cell</text>
+<rect x="623.0" y="159.0" width="37.6" height="18" rx="4" fill="#fff"/><text x="641.8" y="172.5" text-anchor="middle" class="lbl">type</text>
+<rect x="319.5" y="260.3" width="127.3" height="18" rx="4" fill="#fff"/><text x="383.2" y="273.8" text-anchor="middle" class="lbl">F2, click in text</text>
+<rect x="493.2" y="261.7" width="23.8" height="18" rx="4" fill="#fff"/><text x="505.1" y="275.2" text-anchor="middle" class="lbl">F2</text>
+<rect x="555.8" y="318.3" width="127.3" height="18" rx="4" fill="#fff"/><text x="619.5" y="331.8" text-anchor="middle" class="lbl">F2, click in text</text>
+<rect x="594.1" y="363.7" width="92.8" height="18" rx="4" fill="#fff"/><text x="640.5" y="377.2" text-anchor="middle" class="lbl">click a cell</text>
+<text x="902" y="266" class="lbl">arrow key,</text><text x="902" y="282" class="lbl">click a cell</text>
+<circle cx="150" cy="270" r="44" class="state"/><text x="150" y="276" text-anchor="middle" class="name">ready</text>
+<circle cx="470" cy="110" r="44" class="state"/><text x="470" y="116" text-anchor="middle" class="name">enter</text>
+<circle cx="470" cy="430" r="44" class="state"/><text x="470" y="436" text-anchor="middle" class="name">edit</text>
+<circle cx="790" cy="270" r="44" class="state"/><text x="790" y="276" text-anchor="middle" class="name">point</text>
+</svg>

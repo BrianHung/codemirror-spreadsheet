@@ -1,0 +1,31 @@
+# Numbers
+
+=SUM(42,1.5,.5,1.,1.5e10,2E-3)
+
+==>
+
+Formula(FunctionCall(Function,ArgList(Number,Separator,Number,Separator,Number,Separator,Number,Separator,Number,Separator,Number)))
+
+# Array constant with mixed values
+
+={"a",TRUE,#N/A,-1,+2,#REF!}
+
+==>
+
+Formula(ArrayConstant(String,Separator,Boolean,Separator,Error,Separator,UnaryExpression(ArithOp,Number),Separator,UnaryExpression(ArithOp,Number),Separator,RefError))
+
+# Array of formulas, as in Google Sheets
+
+={A1:A3;B1:B3,SUM(C:C,1)}
+
+==>
+
+Formula(ArrayConstant(RangeReference(Cell,Cell),RowSeparator,RangeReference(Cell,Cell),Separator,FunctionCall(Function,ArgList(ColumnRange(Column,Column),Separator,Number))))
+
+# A string with a doubled quote
+
+="a""b"
+
+==>
+
+Formula(String)

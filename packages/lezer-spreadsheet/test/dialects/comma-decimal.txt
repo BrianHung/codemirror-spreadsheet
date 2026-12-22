@@ -1,0 +1,31 @@
+# Decimal comma, semicolon between arguments
+
+=SUM(1,5;,5)
+
+==>
+
+Formula(FunctionCall(Function,ArgList(Number,Separator,Number)))
+
+# The backslash between array values ends a word
+
+={1\#N/A\TRUE; A1:A3\B1:B3; A:A\B:B; 1:1\2:2}
+
+==>
+
+Formula(ArrayConstant(Number,Separator,Error,Separator,Boolean,RowSeparator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),RowSeparator,ColumnRange(Column,Column),Separator,ColumnRange(Column,Column),RowSeparator,RowRange(Row,Row),Separator,RowRange(Row,Row)))
+
+# A number takes decimal commas to the end of its word
+
+=1.e5+1,5,3
+
+==>
+
+Formula(BinaryExpression(Number,ArithOp,Number))
+
+# The backslash separates names in an array, and is part of one in a call, in parentheses or after it
+
+={a\SUM(a\b)\(a\b)\SUM(a)+a\b}+{a\b}+a\b+{(1)+a\b\(a;b)+a\b\T[c]+a\b\A2.[c]+a\b\LAMBDA(x;x)+a\b}
+
+==>
+
+Formula(BinaryExpression(ArrayConstant(Name,Separator,FunctionCall(Function,ArgList(Name)),Separator,ParenthesizedReference(Name),Separator,BinaryExpression(FunctionCall(Function,ArgList(Name)),ArithOp,Name),Separator,Name),ArithOp,ArrayConstant(Name,Separator,Name),ArithOp,Name,ArithOp,ArrayConstant(BinaryExpression(ParenthesizedExpression(Number),ArithOp,Name),Separator,Name,Separator,BinaryExpression(UnionReference(Name,Separator,Name),ArithOp,Name),Separator,Name,Separator,BinaryExpression(StructuredReference(TableName,ColumnName),ArithOp,Name),Separator,Name,Separator,BinaryExpression(FieldAccess(Cell,FieldName),ArithOp,Name),Separator,Name,Separator,BinaryExpression(FunctionCall(Function,ArgList(Name,Separator,Name)),ArithOp,Name),Separator,Name)))

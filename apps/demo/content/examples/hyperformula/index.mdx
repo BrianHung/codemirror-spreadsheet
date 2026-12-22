@@ -1,0 +1,29 @@
+---
+title: HyperFormula
+description: A grid computed by HyperFormula, with completion of the functions it registers.
+---
+
+import { EngineDemo } from "../../demos";
+import hyperformula from "@/examples/hyperformula.ts?raw";
+import entry from "@/examples/hyperformula-entry.ts?raw";
+import cells from "@/examples/hyperformula-cells.ts?raw";
+
+[HyperFormula](https://hyperformula.handsontable.com/) is a calculation engine for spreadsheets. This example shows how to use it in place of the workbook in the [formula bar](/examples/formula-bar/) example, so the grid shows computed values.
+
+The example uses [HyperFormula’s GPLv3 option](https://hyperformula.handsontable.com/guide/license-key.html).
+
+<EngineDemo engine="hyperformula" />
+
+HyperFormula reports the functions it registers. The dialect completes each one with the description and parameters stored in `functions.json`.
+
+<PackageManagers install="hyperformula" />
+
+<Code title="hyperformula.ts" code={hyperformula} />
+
+Each commit goes to `setCellContents`. The [`filled`](/docs/#codemirror-spreadsheet.pointing^config.filled) option makes Ctrl+arrow stop at the edge of the data, as in Excel.
+
+<Code title="hyperformula-entry.ts" code={entry} />
+
+The grid shows each cell's raw value and leaves number formats to your app. The formula bar shows the cell's formula.
+
+<Code title="hyperformula-cells.ts" code={cells} />

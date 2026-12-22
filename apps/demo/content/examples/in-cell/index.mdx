@@ -1,0 +1,46 @@
+---
+title: In-Cell Editor
+description: A formula edited in the cell and in the formula bar at once, with one undo history.
+---
+
+import { EngineDemo } from "../../demos";
+import inCell from "@/examples/in-cell.ts?raw";
+import inCellEntry from "@/examples/in-cell-entry.ts?raw";
+import inCellSheets from "@/examples/in-cell-sheets.ts?raw";
+
+An in-cell editor edits the formula in the cell while the formula bar shows the same text. This example builds on the [formula bar](/examples/formula-bar/) example and shows how to keep the two editors in step with one undo history.
+
+Type in the selected cell to see the formula bar follow, then undo in either editor.
+
+<EngineDemo engine="ironcalc" />
+
+The formula bar and the in-cell editor are two views of one entry, kept in step as in CodeMirror's [split view](https://codemirror.net/examples/split/) example: each uses [`mirrorFormula`](/docs/#codemirror-spreadsheet.mirrorFormula) as its `dispatchTransactions`, and [`sharedHistory`](/docs/#codemirror-spreadsheet.sharedHistory) runs the in-cell editor's undo and redo in the formula bar's `history()`.
+
+<Code title="in-cell.ts" code={inCell} />
+
+Bracket closing is optional. Install `closeBrackets()` and `keymap.of(closeBracketsKeymap)` from `@codemirror/autocomplete` in both editors, with the bracket keymap before `defaultKeymap`. Share typing effects so either editor can skip a closing bracket inserted in the other:
+
+```javascript
+const options = {
+  sharedEffects: tr => tr.isUserEvent("input.type") ? tr.effects : []
+}
+const dispatch = mirrorFormula(() => otherView, options)
+```
+
+The grid places the in-cell editor over the active cell and sizes it to its text. `hideWhenReady` adds a `ready` class in ready mode. CodeMirror's base theme sets `display` with `!important`, so hide it with `visibility`:
+
+```css
+.cm-editor.ready {
+  visibility: hidden;
+}
+```
+
+When the active cell changes, `showActiveCell` gives both views new states. Typing on the grid starts the entry in the in-cell editor. Pass the opening mode to `startEntry` as in [Cell Modes](/examples/cell-modes/).
+
+<Code title="in-cell-entry.ts" code={inCellEntry} />
+
+## Pointing at Other Sheets
+
+With `sheets` in `formulaContext`, Ctrl+PageDown moves the pointer to another sheet, and the formula bar follows it for both views:
+
+<Code title="in-cell-sheets.ts" code={inCellSheets} />

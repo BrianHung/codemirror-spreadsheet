@@ -1,0 +1,42 @@
+{
+  "name": "codemirror-spreadsheet-monorepo",
+  "private": true,
+  "homepage": "https://codemirror-spreadsheet.brianhung.me",
+  "bugs": "https://github.com/BrianHung/codemirror-spreadsheet/issues",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BrianHung/codemirror-spreadsheet.git"
+  },
+  "type": "module",
+  "packageManager": "pnpm@12.9.1",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check:api": "node bin/check-api.mjs packages/lezer-spreadsheet packages/codemirror-spreadsheet packages/spreadsheet-formula-check",
+    "build": "pnpm -r --filter './packages/*' prepare",
+    "test": "pnpm build && pnpm -r --filter './packages/*' test",
+    "fuzz": "pnpm build && pnpm --filter codemirror-spreadsheet fuzz",
+    "dev": "pnpm --filter lezer-spreadsheet grammar && pnpm --filter demo dev",
+    "build:demo": "pnpm build && pnpm --filter demo build",
+    "typecheck": "pnpm build && pnpm -r typecheck",
+    "e2e": "pnpm build && pnpm --filter demo e2e",
+    "build-docs": "node bin/build-docs.cjs",
+    "check:readme": "pnpm build-docs",
+    "lint:packages": "pnpm build && publint packages/lezer-spreadsheet && publint packages/codemirror-spreadsheet && publint packages/spreadsheet-formula-check && attw --pack packages/lezer-spreadsheet && attw --pack packages/codemirror-spreadsheet && attw --pack packages/spreadsheet-formula-check",
+    "changeset": "changeset",
+    "version-packages": "changeset version && pnpm install --lockfile-only",
+    "format": "biome format --write .",
+    "check": "biome check ."
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@biomejs/biome": "^2.6.10",
+    "@changesets/cli": "^3.1.0",
+    "builddocs": "^1.0.9",
+    "getdocs-ts": "^1.0.1",
+    "publint": "^0.3.25",
+    "typescript": "~5.9.0"
+  }
+}

@@ -1,0 +1,17 @@
+---
+title: Parameter Hints
+description: Signatures for the dialect's functions and the workbook's own, from a server.
+---
+
+import { ParameterHintsDemo } from "../../demos";
+import workbookSignatures from "@/examples/parameter-hints.ts?raw";
+
+The [`codemirror-parameter-hints`](https://parameter-hints.brianhung.me) package shows the signature of the call at the cursor. [`spreadsheet()`](/docs/#codemirror-spreadsheet.spreadsheet) registers a source for the dialect's functions. This example shows how to add a second source, for functions the workbook defines, from your server.
+
+Put the cursor in the `MARGIN` call's arguments to see the parameters the workbook defines for it.
+
+<ParameterHintsDemo />
+
+The source is registered on [`spreadsheetLanguage`](/docs/#codemirror-spreadsheet.spreadsheetLanguage), so it applies to every dialect. [`signatureFromTree`](https://parameter-hints.brianhung.me/docs/#codemirror-parameter-hints.signatureFromTree) finds the call at the cursor and asks [`lookup`](https://parameter-hints.brianhung.me/docs/#codemirror-parameter-hints.SignatureTreeConfig.lookup) for the signatures of the function it names. `fetchParameters` stands for your server's call.
+
+<Code title="parameter-hints.ts" code={workbookSignatures} />

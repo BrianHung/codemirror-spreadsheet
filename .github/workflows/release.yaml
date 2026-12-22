@@ -1,0 +1,71 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "version: open the Version packages PR. publish: publish main to npm."
+        type: choice
+        options: [version, publish]
+        default: version
+
+run-name: Release (${{ inputs.mode }})
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  version:
+    if: inputs.mode == 'version' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          registry-url: https://npm.pkg.github.com
+          scope: "@brianhung"
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_PACKAGES_TOKEN }}
+      - uses: changesets/action/version@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_PACKAGES_TOKEN }}
+        with:
+          script: pnpm version-packages
+          pr-title: Version packages
+          commit-message: Version packages
+
+  publish:
+    if: inputs.mode == 'publish' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      actions: read
+      contents: write
+      id-token: write
+    steps:
+      - name: CI passed on this commit
+        run: test "$(gh run list -R "$GITHUB_REPOSITORY" -w ci.yml -b main -e push -c "$GITHUB_SHA" -s success -L 1 --json databaseId -q length)" = 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: { node-version: 22, registry-url: "https://registry.npmjs.org" }
+      # Trusted publishing needs npm 11.5.1 or later
+      - run: npm install -g npm@11.19.1
+      - run: pnpm --filter '!demo' install --frozen-lockfile --ignore-scripts
+      - run: pnpm build
+      - run: pnpm lint:packages
+      - run: pnpm changeset publish
+      # `changeset publish` tags the release locally.
+      - run: git push --follow-tags

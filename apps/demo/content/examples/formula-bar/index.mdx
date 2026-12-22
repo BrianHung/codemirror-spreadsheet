@@ -1,0 +1,73 @@
+---
+title: Formula Bar
+description: A formula bar that edits the active cell of a grid and points with clicks and drags.
+---
+
+import { EngineDemo } from "../../demos";
+import grid from "@/examples/grid.ts?raw";
+import dialect from "@/examples/dialect.ts?raw";
+import entry from "@/examples/entry.ts?raw";
+import formulaBar from "@/examples/formula-bar.ts?raw";
+import startEntry from "@/examples/start-entry.ts?raw";
+import gridClicks from "@/examples/grid-clicks.ts?raw";
+import gridOutlines from "@/examples/grid-outlines.ts?raw";
+
+A formula bar is an editor above the grid that edits the active cell. This example shows how to connect one to your grid: storing the entry, moving the active cell, and pointing at cells with the keyboard and the mouse.
+
+Type `=` in the selected cell, point at other cells with the arrow keys or the mouse, and press Enter to store the formula.
+
+<EngineDemo engine="ironcalc" />
+
+In the code, `grid` stands for your grid, `workbook` for your data, and the two functions for calls to your server:
+
+<Code title="grid.ts" code={grid} />
+
+## Setting Up the Entry
+
+The [`pointing`](/docs/#codemirror-spreadsheet.pointing) extension handles the keys that end an entry and point at cells. It takes the size of each sheet, which bounds the pointer, and three callbacks:
+
+- [`commit`](/docs/#codemirror-spreadsheet.pointing^config.commit) stores the entry and moves by `step`: down after Enter, right after Tab, or to [`step.to`](/docs/#codemirror-spreadsheet.CommitStep.to) when a click ends the entry.
+- `navigate` moves the active cell in ready mode. When the grid has focus, the grid handles the arrow keys and calls `showActiveCell` after each move to update the formula bar.
+- `cancel` discards the entry.
+
+The `dialect` comes from the [functions](/examples/functions/) example, which lists HyperFormula's functions. Completions and parameter hints show immediately, and accepting a table lists its columns. [`referenceHighlighting`](/docs/#codemirror-spreadsheet.referenceHighlighting) colors the references.
+
+`setDialect` switches the dialect in every view that shows the formula: the formula bar, and with an [in-cell editor](/examples/in-cell/), the cell too.
+
+<Code title="dialect.ts" code={dialect} />
+
+<Code title="entry.ts" code={entry} />
+
+## Showing the Active Cell
+
+Each cell gets a new state, so each entry starts in ready mode with its own undo history. [`formulaContext`](/docs/#codemirror-spreadsheet.formulaContext) tells the editor where the formula is, with rows and columns counted from zero. Its `sheet` doesn't change when the pointer moves to another sheet. `activeCells` sets where the arrow keys first point on each sheet.
+
+Ctrl+PageDown moves the pointer to another sheet, where the first arrow key points at that sheet's active cell. `followSheets` shows the sheet from [`pointerSheet`](/docs/#codemirror-spreadsheet.pointerSheet), and `showActiveCell` returns to the active cell's sheet.
+
+<Code title="formula-bar.ts" code={formulaBar} />
+
+## Starting an Entry
+
+The host decides what opens an editor. This example uses Excel-style Enter to move down and Sheets-style Enter to edit the selected cell. Typing replaces its contents in enter mode. F2 opens in edit mode. Double-click opens an empty cell in enter mode and existing contents in edit mode. See [Cell Modes](/examples/cell-modes/) for the keyboard behavior and React integration.
+
+The grid calls `startEntry`, which dispatches [`setFormulaModeEffect`](/docs/#codemirror-spreadsheet.setFormulaModeEffect).
+
+<Code title="start-entry.ts" code={startEntry} />
+
+## Pointing with the Mouse
+
+The grid passes clicks to [`clickCell`](/docs/#codemirror-spreadsheet.clickCell). In ready mode it returns false, and the grid selects the cell itself. During an entry:
+
+- A click points at the cell when a reference can go at the cursor. Otherwise it ends the entry and moves to the cell.
+- Shift-click extends the reference to a range.
+- Ctrl-click or Cmd-click adds another reference after the pointer, as in `SUM(A1,C3)`. Outside a list of arguments, Numbers joins it with `+`.
+- Dragging stretches the reference to each cell the mouse enters.
+- A click on a sheet's tab shows that sheet without ending the entry, so the next click points there, as in `=A1+Prices!B1`.
+
+<Code title="grid-clicks.ts" code={gridClicks} />
+
+The grid outlines each range that [`formulaReferences`](/docs/#codemirror-spreadsheet.formulaReferences) returns, in the color from [`referenceColor`](/docs/#codemirror-spreadsheet.referenceColor), and dashes the pointed reference. Rows and columns count from zero, ends included. Whole columns and rows end at `Infinity`; clamp them to your grid.
+
+Dragging an outline moves its reference with [`moveReference`](/docs/#codemirror-spreadsheet.moveReference). Each move looks the reference up again, since the text can change during the drag. A click on a column header points at the whole column.
+
+<Code title="grid-outlines.ts" code={gridOutlines} />

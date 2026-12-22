@@ -1,0 +1,26 @@
+---
+title: Linting
+description: Syntax the dialect lacks, marked with @codemirror/lint.
+---
+
+import { LintDemo } from "../../demos";
+import lint from "@/examples/lint.ts?raw";
+
+The parser reads syntax some dialects lack, such as `A1#` in Google Sheets or `{A1}` in Excel, so a formula pasted from another app still parses. This example shows how to mark that syntax with [@codemirror/lint](https://codemirror.net/docs/ref/#lint).
+
+Switch the dialect to see the marks change.
+
+<LintDemo />
+
+[`spreadsheetLinter`](/docs/#codemirror-spreadsheet.spreadsheetLinter) returns a source for [`linter`](https://codemirror.net/docs/ref/#lint.linter). It marks:
+
+- Syntax the dialect lacks.
+- Calls of functions the dialect doesn't have, when its spec lists functions.
+
+It leaves out syntax errors and unfinished formulas, which Enter closes or refuses, and errors that need the workbook, such as an undefined name. To mark a refused entry, see the [locales](/examples/functions/#locales) example. Messages go through [`phrase`](https://codemirror.net/docs/ref/#state.EditorState.phrase), so [`EditorState.phrases`](https://codemirror.net/docs/ref/#state.EditorState^phrases) can translate them.
+
+[`needsFormulaRefresh`](/docs/#codemirror-spreadsheet.needsFormulaRefresh), given as [`needsRefresh`](https://codemirror.net/docs/ref/#lint.linter^config.needsRefresh), lints again when the dialect changes.
+
+<PackageManagers install="@codemirror/lint" />
+
+<Code title="lint.ts" code={lint} />

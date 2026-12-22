@@ -1,0 +1,63 @@
+# Absolute, relative and own-row cells
+
+=R1C1+R[1]C[-1]+RC+R[-2]C3
+
+==>
+
+Formula(BinaryExpression(Cell,ArithOp,Cell,ArithOp,Cell,ArithOp,Cell))
+
+# Range, whole rows and whole columns
+
+=SUM(R1C1:R2C2,R2,R[1]:R[3],C2:C4,C)
+
+==>
+
+Formula(FunctionCall(Function,ArgList(RangeReference(Cell,Cell),Separator,Row,Separator,RowRange(Row,Row),Separator,ColumnRange(Column,Column),Separator,Column)))
+
+# Spaces around a range operator
+
+=SUM(R1 : R2,C1: Sheet1!C3)
+
+==>
+
+Formula(FunctionCall(Function,ArgList(RowRange(Row,Row),Separator,RangeReference(Column,QualifiedReference(SheetName,Column)))))
+
+# Sheet reference
+
+=Sheet2!R1C1+R1:R2!RC+Sheet1!C2:Sheet1!C4
+
+==>
+
+Formula(BinaryExpression(QualifiedReference(SheetName,Cell),ArithOp,QualifiedReference(SheetRange(SheetName,SheetName),Cell),ArithOp,RangeReference(QualifiedReference(SheetName,Column),QualifiedReference(SheetName,Column))))
+
+# A1 references, words that start with R or C, and references outside the sheet are names
+
+=Rate+C3PO+R(1)+A1+R0C0+R1C16385
+
+==>
+
+Formula(BinaryExpression(Name,ArithOp,Name,ArithOp,FunctionCall(Function,ArgList(Number)),ArithOp,Name,ArithOp,Name,ArithOp,Name))
+
+# Fields and trim ranges
+
+=RC[-1].Price+R1C1.:.R2C2
+
+==>
+
+Formula(BinaryExpression(FieldAccess(Cell,FieldName),ArithOp,RangeReference(Cell,TrimRangeOp,Cell)))
+
+# Offsets cut short, that are no numbers or that point outside the sheet, and the words they start
+
+=SUM(R[,R[-1,RC[-,R[x],RC[y]x,RC[16285],R[1048477]C)+R1C1$
+
+==>
+
+Formula(BinaryExpression(FunctionCall(Function,ArgList(Row,Separator,Row,Separator,Cell,Separator,Row,Separator,Cell,Separator,Cell,Separator,Cell)),ArithOp,Name))
+
+# A range of rows cut short
+
+=SUM(R[1]:,R[1]:R[
+
+==>
+
+Formula(FunctionCall(Function,ArgList(RowRange(Row,⚠),Separator,RowRange(Row,Row),⚠)))

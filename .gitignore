@@ -1,0 +1,21 @@
+node_modules
+dist
+out
+.next
+.source
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+test-results
+playwright-report
+
+
+# Local credentials and deployment state
+.env*
+.dev.vars*
+*.pem
+*.key
+.npmrc
+.wrangler/
+/apps/demo/public/licenses.txt
+/apps/demo/src/docs/reference/

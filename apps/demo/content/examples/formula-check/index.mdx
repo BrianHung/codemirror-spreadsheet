@@ -1,0 +1,34 @@
+---
+title: Formula Checks
+description: Syntax checks for formulas a language model writes, without evaluating them.
+---
+
+import formulaCheck from "@/examples/formula-check.ts?raw";
+import mcp from "@/examples/mcp.json?raw";
+
+The [`spreadsheet-formula-check`](/docs/#spreadsheet-formula-check) package checks formulas without evaluating them. It finds:
+
+- Syntax errors.
+- Unfinished formulas.
+- Syntax the target app lacks.
+- Functions the target app doesn't have.
+
+The editor's [linter](/examples/lint/) marks only the last two. This example shows how a language model can use the package to check the formulas it writes.
+
+[`checkFormula`](/docs/#spreadsheet-formula-check.checkFormula) returns the problems in one formula. [`checkWorkbook`](/docs/#spreadsheet-formula-check.checkWorkbook) checks every formula in an .xlsx file. [`analyzeFormula`](/docs/#spreadsheet-formula-check.analyzeFormula) also lists calls, explicit references, literal values and function nesting depth. The package also runs from the command line.
+
+<PackageManagers install="spreadsheet-formula-check" />
+
+<Code title="formula-check.ts" code={formulaCheck} />
+
+Pass your editor's dialect spec as `dialect` to apply its functions, translations and separators, and for a Google Sheets or Numbers dialect also pass `app`. `german` is the dialect from the [locales](/examples/functions/#locales) example.
+
+To get the same analysis from the command line, run
+
+```sh
+npx spreadsheet-formula-check --analyze --json --formula "=IF(A1>0,SUM(B1:B10),0)"
+```
+
+The MCP server provides `check_formula`, `analyze_formula` and `check_workbook`. The first two take the same arguments, a `formula` string and optional `app` and `decimalSeparator`. Add the server to Claude Code's `.mcp.json` or Claude Desktop's `claude_desktop_config.json`.
+
+<Code title=".mcp.json" lang="json" code={mcp} />

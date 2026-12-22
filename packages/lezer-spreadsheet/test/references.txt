@@ -1,0 +1,183 @@
+# Cells: relative, absolute, mixed, lower case, the last of the sheet
+
+=SUM(A1,$A$1,$A1,A$1,a1,XFD1048576)
+
+==>
+
+Formula(FunctionCall(Function,ArgList(Cell,Separator,Cell,Separator,Cell,Separator,Cell,Separator,Cell,Separator,Cell)))
+
+# Names: with dots, a backslash or extended characters, and what only looks like a cell, a field or an R1C1 reference
+
+=SUM(my_range,\tax.rate_2024,größe,A1B,XFE1,Tax.Rate,A1.5,R1C1,RC,kır2)
+
+==>
+
+Formula(FunctionCall(Function,ArgList(Name,Separator,Name,Separator,Name,Separator,Name,Separator,Name,Separator,Name,Separator,Name,Separator,Name,Separator,Name,Separator,Name)))
+
+# Range of three
+
+=A1:B2:C3
+
+==>
+
+Formula(RangeReference(RangeReference(Cell,Cell),Cell))
+
+# Ranges after many others in the same call nest as the first ones do
+
+=SUM(A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,A1:B2,C1:D2:E3)
+
+==>
+
+Formula(FunctionCall(Function,ArgList(RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(Cell,Cell),Separator,RangeReference(RangeReference(Cell,Cell),Cell))))
+
+# Whole columns and rows, relative and absolute
+
+=SUM(A:A,$A:$C,1:3,$1:$3)
+
+==>
+
+Formula(FunctionCall(Function,ArgList(ColumnRange(Column,Column),Separator,ColumnRange(Column,Column),Separator,RowRange(Row,Row),Separator,RowRange(Row,Row))))
+
+# Spaces around a range operator
+
+=SUM(A : B,1 : 3,$A: Jan:Dec!$C)
+
+==>
+
+Formula(FunctionCall(Function,ArgList(ColumnRange(Column,Column),Separator,RowRange(Row,Row),Separator,RangeReference(Column,QualifiedReference(SheetRange(SheetName,SheetName),Column)))))
+
+# What a sheet prefix takes, and sheets named with extended characters or digits
+
+=SUM(Sheet1!A:A,Sheet1!1:1,Sheet1!MyName,Sheet1!MYUDF(1),Sheet1!#REF!,Übersicht!A1,2024!A1,2023:2024!A1)
+
+==>
+
+Formula(FunctionCall(Function,ArgList(QualifiedReference(SheetName,ColumnRange(Column,Column)),Separator,QualifiedReference(SheetName,RowRange(Row,Row)),Separator,QualifiedReference(SheetName,Name),Separator,QualifiedReference(SheetName,FunctionCall(Function,ArgList(Number))),Separator,QualifiedReference(SheetName,RefError),Separator,QualifiedReference(SheetName,Cell),Separator,QualifiedReference(SheetName,Cell),Separator,QualifiedReference(SheetRange(SheetName,SheetName),Cell))))
+
+# External files: by index, by name, multiple sheets, a name
+
+=SUM([1]Sheet1!A1,[Book1.xlsx]Sheet1!$A$1,[1]Sheet1:Sheet3!A1,[1]!MyName)
+
+==>
+
+Formula(FunctionCall(Function,ArgList(QualifiedReference(File,SheetName,Cell),Separator,QualifiedReference(File,SheetName,Cell),Separator,QualifiedReference(File,SheetRange(SheetName,SheetName),Cell),Separator,QualifiedReference(File,Name))))
+
+# External files by path: a sheet, a workbook name, a URL
+
+='C:\Reports\[Book.xlsx]Q 1'!A1+'C:\Reports\Book.xlsx'!Total+'C:\Reports]'!Total+'https://example.com/d/[Book.xlsx]Q1'!A1
+
+==>
+
+Formula(BinaryExpression(QualifiedReference(File,SheetName,Cell),ArithOp,QualifiedReference(File,Name),ArithOp,QualifiedReference(File,Name),ArithOp,QualifiedReference(File,SheetName,Cell)))
+
+# Intersection of three
+
+=SUM(A1:C3 B:B 2:2 #REF!)
+
+==>
+
+Formula(FunctionCall(Function,ArgList(IntersectionReference(RangeReference(Cell,Cell),ColumnRange(Column,Column),RowRange(Row,Row),RefError))))
+
+# Whitespace around arguments and before an operator is not intersection
+
+=SUM( A1 , B2 +C3 )
+
+==>
+
+Formula(FunctionCall(Function,ArgList(Cell,Separator,BinaryExpression(Cell,ArithOp,Cell))))
+
+# Structured reference: special items in any order, columns and a column range, nested, with escapes, or after @
+
+=Orders[[Sales],[#This Row]]+Orders[[#Totals],[#Headers],[Q1]:[Q4]]+Table1[Col'[1']]+[@[Unit Price]]+Orders[#All]+T[]
+
+==>
+
+Formula(BinaryExpression(StructuredReference(TableName,ColumnName,Separator,SpecialItem),ArithOp,StructuredReference(TableName,SpecialItem,Separator,SpecialItem,Separator,ColumnNameRange(ColumnName,ColumnName)),ArithOp,StructuredReference(TableName,ColumnName),ArithOp,StructuredReference(SpecialItem,ColumnName),ArithOp,StructuredReference(TableName,SpecialItem),ArithOp,StructuredReference(TableName)))
+
+# A quoted sheet prefix has the nodes of an unquoted one
+
+='Sheet 1:Sheet 3'!A1+'It''s'!A1
+
+==>
+
+Formula(BinaryExpression(QualifiedReference(SheetRange(SheetName,SheetName),Cell),ArithOp,QualifiedReference(SheetName,Cell)))
+
+# Reference to a deleted sheet
+
+=#REF!A1+A:[1]#REF!B
+
+==>
+
+Formula(BinaryExpression(QualifiedReference(RefError,Cell),ArithOp,RangeReference(Column,QualifiedReference(File,RefError,Column))))
+
+# Range open at one end, as in Google Sheets
+
+=SUM(A2:A)+SUM(Sheet1!$B2:D)+A:A5+A2:5
+
+==>
+
+Formula(BinaryExpression(FunctionCall(Function,ArgList(RangeReference(Cell,Column))),ArithOp,FunctionCall(Function,ArgList(RangeReference(QualifiedReference(SheetName,Cell),Column))),ArithOp,RangeReference(Column,Cell),ArithOp,RangeReference(Cell,Row)))
+
+# A name is not an open end without a cell before it
+
+=Tax:Rate+A2:IF(1,B2)
+
+==>
+
+Formula(BinaryExpression(RangeReference(Name,Name),ArithOp,RangeReference(Cell,RefFunctionCall(RefFunction,ArgList(Number,Separator,Cell)))))
+
+# Trim range operators
+
+=A1.:.B5+A1:.B5+A1.:B5+SUM(A.:.C)+1.:.3
+
+==>
+
+Formula(BinaryExpression(RangeReference(Cell,TrimRangeOp,Cell),ArithOp,RangeReference(Cell,TrimRangeOp,Cell),ArithOp,RangeReference(Cell,TrimRangeOp,Cell),ArithOp,FunctionCall(Function,ArgList(ColumnRange(Column,TrimRangeOp,Column))),ArithOp,RowRange(Row,TrimRangeOp,Row)))
+
+# Reserved name behind a sheet prefix
+
+=[1]Forward!_xlnm.Print_Area
+
+==>
+
+Formula(QualifiedReference(File,SheetName,ReservedName))
+
+# Field of a data type
+
+=A2.Price+A2.[Start date]+A2#.Team+[@Company].Lead.Location
+
+==>
+
+Formula(BinaryExpression(FieldAccess(Cell,FieldName),ArithOp,FieldAccess(Cell,FieldName),ArithOp,FieldAccess(SpillReference(Cell),FieldName),ArithOp,FieldAccess(FieldAccess(StructuredReference(SpecialItem,ColumnName),FieldName),FieldName)))
+
+# Dynamic data exchange link
+
+=[1]!'topic'
+
+==>
+
+Formula(DynamicDataExchange(File,DdeTopic))
+
+# Any function call as a range, intersection or union operand
+
+=SUM((MYUDF(1):A1,A1 MYUDF(1)))
+
+==>
+
+Formula(FunctionCall(Function,ArgList(UnionReference(RangeReference(FunctionCall(Function,ArgList(Number)),Cell),Separator,IntersectionReference(Cell,FunctionCall(Function,ArgList(Number)))))))
+
+# Table of another workbook or sheet
+
+=Book.xlsx!Orders[Sales]+[1]!Orders[#All]
+
+==>
+
+Formula(BinaryExpression(QualifiedReference(SheetName,StructuredReference(TableName,ColumnName)),ArithOp,QualifiedReference(File,StructuredReference(TableName,SpecialItem))))
+
+# A sheet range whose first sheet reads as a column
+
+=A:Sheet1!A1+A1:Sheet1!B2
+
+==>
+
+Formula(BinaryExpression(QualifiedReference(SheetRange(SheetName,SheetName),Cell),ArithOp,RangeReference(Cell,QualifiedReference(SheetName,Cell))))

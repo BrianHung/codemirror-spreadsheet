@@ -1,0 +1,39 @@
+# Empty arguments, between and at the end
+
+=SUM(A1,,3,)
+
+==>
+
+Formula(FunctionCall(Function,ArgList(Cell,Separator,Separator,Number,Separator)))
+
+# A call inside a lambda takes no optional parameter
+
+=LAMBDA(x,SUM([y],1),[z],1)
+
+==>
+
+Formula(FunctionCall(Function,ArgList(Name,Separator,FunctionCall(Function,ArgList(StructuredReference(ColumnName),Separator,Number)),Separator,OptionalParameter,Separator,Number)))
+
+# Dot functions of a data type
+
+=(A2+1).SetFields("Team",A2.GetFieldNames()).SetEntityText("Ada")
+
+==>
+
+Formula(CallExpression(FieldAccess(CallExpression(FieldAccess(ParenthesizedExpression(BinaryExpression(Cell,ArithOp,Number)),FieldName),ArgList(String,Separator,CallExpression(FieldAccess(Cell,FieldName),ArgList))),FieldName),ArgList(String)))
+
+# Calling a parenthesised or chosen lambda
+
+=(LAMBDA(x,x+1))(2)+IF(A1,f,g)(2)
+
+==>
+
+Formula(BinaryExpression(CallExpression(ParenthesizedExpression(FunctionCall(Function,ArgList(Name,Separator,BinaryExpression(Name,ArithOp,Number)))),ArgList(Number)),ArithOp,CallExpression(RefFunctionCall(RefFunction,ArgList(Cell,Separator,Name,Separator,Name)),ArgList(Number))))
+
+# A reference function inside a lambda that is called
+
+=LAMBDA(x,INDEX(x,1):A1)(B1)
+
+==>
+
+Formula(CallExpression(FunctionCall(Function,ArgList(Name,Separator,RangeReference(RefFunctionCall(RefFunction,ArgList(Name,Separator,Number)),Cell))),ArgList(Cell)))

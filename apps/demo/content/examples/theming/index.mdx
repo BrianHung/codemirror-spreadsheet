@@ -1,0 +1,53 @@
+---
+title: Themes and Keys
+description: Reference colors, syntax colors, the keymap and pointer movement.
+---
+
+import { ThemeDemo } from "../../demos";
+import theme from "@/examples/theme.ts?raw";
+import keys from "@/examples/keys.ts?raw";
+
+The editor colors each reference and the formula's syntax, and binds the keys of the app its dialect follows. This example shows how to change those colors, replace the keymap, and change how the pointer moves.
+
+Edit the formula below to see its references take the theme's colors in turn.
+
+<ThemeDemo />
+
+## Colors
+
+[`referenceHighlighting`](/docs/#codemirror-spreadsheet.referenceHighlighting) takes the colors references use in turn, for a light and a dark theme. A [`HighlightStyle`](https://codemirror.net/docs/ref/#language.HighlightStyle) colors the syntax.
+
+<PackageManagers install="@codemirror/language @lezer/highlight" />
+
+<Code title="theme.ts" code={theme} />
+
+## Fonts
+
+`spreadsheet()` sets `data-formula="true"` or `"false"` on `.cm-editor` from the parsed document, including unfinished formulas. Use it to style formulas and plain values separately:
+
+```css
+.cm-editor[data-formula="true"] .cm-content { font-family: monospace }
+.cm-editor[data-formula="false"] .cm-content { font-family: sans-serif }
+```
+
+For other dynamic attributes, use CodeMirror's [`EditorView.editorAttributes`](https://codemirror.net/docs/ref/#view.EditorView^editorAttributes). `pointing()` also sets `data-cell-mode` on `.cm-content` to `ready`, `enter`, `point` or `edit`.
+
+## Completion
+
+A function's description shows in the completion list's information panel. Leave the tooltip's overflow visible so the panel can extend beyond the list.
+
+## Keys
+
+With the default spreadsheet keymap, Enter or Tab accepts the selected completion before committing the cell. In Excel and Sheets, Up and Down move through the open list. PageUp and PageDown move through it by a page. Ctrl-Space starts completion where the spreadsheet keymap leaves it available. During pointing, Excel reserves Ctrl-Space for whole columns and Google Sheets consumes it.
+
+Escape closes an active completion list without cancelling the entry. With no list, Excel closes parameter hints before cancelling on a later Escape. Google Sheets cancels the entry, which closes its hints.
+
+
+With [`defaultKeymap: false`](/docs/#codemirror-spreadsheet.pointing^config.defaultKeymap), [`pointing`](/docs/#codemirror-spreadsheet.pointing) binds no keys, and your app binds its own from the keymaps or the [commands](/docs/#codemirror-spreadsheet-commands) they bind. Here:
+
+- [`excelKeymap`](/docs/#codemirror-spreadsheet.excelKeymap) leaves F4 to the app and runs ahead of completion's keys with [`Prec.highest`](https://codemirror.net/docs/ref/#state.Prec.highest).
+- [`entryHistoryKeymap`](/docs/#codemirror-spreadsheet.entryHistoryKeymap) keeps undo in the entry.
+- [`move`](/docs/#codemirror-spreadsheet.pointing^config.move) skips hidden rows.
+- [`formatReference`](/docs/#codemirror-spreadsheet.pointing^config.formatReference) writes a table column.
+
+<Code title="keys.ts" code={keys} />

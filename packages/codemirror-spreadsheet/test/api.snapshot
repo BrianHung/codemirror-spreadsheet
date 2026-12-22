@@ -1,0 +1,292 @@
+// Runtime exports
+Excel
+GoogleSheets
+Numbers
+SpreadsheetDialect
+cancelFormula
+clickCell
+closedFormula
+commitFormula
+commitFormulaOnArrow
+commitFormulaWith
+currentPointer
+cursorFormulaStart
+cycleAbsolute
+cycleAbsoluteAndSelect
+dialectLacks
+dropDanglingPrefix
+entryHistoryKeymap
+excelKeymap
+finishReference
+formulaContext
+formulaMode
+formulaReferences
+googleSheetsKeymap
+ifOperand
+ignoreWhileEditing
+ignoreWhilePointing
+inDeadReference
+insertNewlineInEntry
+leaveFirstParameter
+lintFormula
+mirrorFormula
+movePointer
+movePointerHome
+movePointerToSheet
+moveReference
+needsFormulaRefresh
+numbersKeymap
+openPickList
+parseReference
+pointCue
+pointWholeColumns
+pointWholeRows
+pointerSheet
+pointing
+referenceColor
+referenceHighlighting
+renderBracketMatch
+selectFirstCompletion
+selectLastCompletion
+selectPreviousCompletion
+setFormulaModeEffect
+sharedHistory
+spreadsheet
+spreadsheetLanguage
+spreadsheetLinter
+toggleFormulaMode
+toggleFormulaModeAndPoint
+toggleSignatureHelp
+translateFormula
+translateName
+
+import { LRLanguage, MatchResult, LanguageSupport } from "@codemirror/language";
+import * as _codemirror_state from "@codemirror/state";
+import { Extension, EditorState, StateCommand, TransactionSpec, Transaction, StateEffect, Range } from "@codemirror/state";
+import { EditorView, Command, KeyBinding, ViewUpdate, Decoration } from "@codemirror/view";
+import { ParserConfig } from "@lezer/lr";
+import { Dialect, FormulaConfig, CellPosition, ReferenceNotation, ReferenceEnd } from "lezer-spreadsheet";
+export { AxisPosition, CellPosition, ReferenceEnd } from "lezer-spreadsheet";
+import { LintSource } from "@codemirror/lint";
+import { SyntaxNodeRef, Tree, SyntaxNode } from "@lezer/common";
+import { CompletionSource } from "@codemirror/autocomplete";
+interface ParameterSpec {
+    name: string;
+    type?: string;
+    description?: string;
+    optional?: boolean;
+    repeating?: boolean;
+    values?: readonly (string | {
+        value: string;
+        description?: string;
+    })[];
+}
+interface FunctionSpec {
+    name: string;
+    description?: string;
+    helpUrl?: string;
+    boost?: number;
+    userDefined?: boolean;
+    parameters?: readonly ParameterSpec[];
+}
+declare const spreadsheetLanguage: LRLanguage;
+interface SpreadsheetDialectSpec extends Omit<FormulaConfig, "top"> {
+    functions?: readonly FunctionSpec[];
+    editing?: "excel" | "googleSheets" | "numbers";
+}
+declare class SpreadsheetDialect {
+    readonly config: Readonly<Dialect> & {
+        readonly referenceStyle: "A1" | "R1C1";
+    };
+    readonly language: LRLanguage;
+    readonly spec: SpreadsheetDialectSpec;
+    private constructor();
+    get extension(): Extension;
+    configureLanguage(options: ParserConfig, name?: string): SpreadsheetDialect;
+    static define(spec?: SpreadsheetDialectSpec): SpreadsheetDialect;
+}
+declare const Excel: SpreadsheetDialect;
+declare const GoogleSheets: SpreadsheetDialect;
+declare const Numbers: SpreadsheetDialect;
+interface NameSpec {
+    name: string;
+    refersTo?: string;
+    detail?: string;
+    description?: string;
+}
+interface TableSpec {
+    name: string;
+    columns: readonly string[];
+    description?: string;
+    sheet?: string;
+}
+interface FormulaContext {
+    origin?: CellPosition;
+    sheet?: string | null;
+    table?: string | null;
+    sheets?: readonly string[];
+    activeCells?: Readonly<Record<string, CellPosition>>;
+    names?: readonly (string | NameSpec)[];
+    tables?: readonly TableSpec[];
+}
+interface CellRange {
+    startRow: number;
+    startColumn: number;
+    endRow: number;
+    endColumn: number;
+}
+interface ParsedReference {
+    file: string | null;
+    sheet: string | null;
+    sheetTo: string | null;
+    table: string | null;
+    kind: "cell" | "range" | "columns" | "rows";
+    range: CellRange;
+}
+declare function parseReference(text: string, config?: FormulaConfig & ReferenceNotation): ParsedReference | null;
+interface FormulaReference {
+    kind: ParsedReference["kind"] | "spill" | "name" | "structured";
+    sheet: string | null;
+    sheetTo: string | null;
+    file: string | null;
+    table: string | null;
+    range: CellRange | null;
+    from: number;
+    to: number;
+    text: string;
+    key: string;
+    colorIndex: number;
+}
+declare function formulaReferences(state: EditorState): readonly FormulaReference[];
+interface ReferenceHighlightConfig {
+    colors?: {
+        readonly light: readonly string[];
+        readonly dark: readonly string[];
+    };
+}
+declare function referenceColor(state: EditorState, colorIndex: number): string;
+declare function referenceHighlighting(config?: ReferenceHighlightConfig): Extension;
+type FormulaMode = "ready" | "enter" | "point" | "edit";
+type SettableMode = "ready" | "enter" | "edit";
+interface CommitStep {
+    rows: number;
+    columns: number;
+    extend?: boolean;
+    jump?: boolean;
+    key?: "Enter" | "Tab" | "Home";
+    fill?: boolean;
+    array?: boolean;
+    to?: CellPosition;
+}
+type GridStep = Pick<CommitStep, "rows" | "columns" | "extend" | "jump">;
+interface PointerTarget extends Omit<FormulaReference, "from" | "to" | "key" | "colorIndex"> {
+    kind: ParsedReference["kind"];
+    range: CellRange;
+    anchor: ReferenceEnd;
+    head: ReferenceEnd;
+}
+interface Pointer extends PointerTarget, Pick<FormulaReference, "from" | "to" | "key" | "colorIndex"> {
+}
+interface PointerMove extends GridStep {
+    sheet: string | null;
+    table: string | null;
+}
+type SheetSize = (state: EditorState, sheet: string | null) => number;
+interface PointingConfig {
+    maxRows?: number | SheetSize;
+    maxColumns?: number | SheetSize;
+    move?: ((state: EditorState, from: CellPosition, move: PointerMove) => CellPosition) | null;
+    filled?: ((state: EditorState, cell: CellPosition, on: {
+        sheet: string | null;
+        table: string | null;
+    }) => boolean) | null;
+    formatReference?: ((state: EditorState, reference: PointerTarget) => string | null) | null;
+    mode?: SettableMode;
+    commit?: ((view: EditorView, step: CommitStep, signal: AbortSignal) => boolean | Promise<boolean>) | null;
+    navigate?: ((view: EditorView, step: CommitStep) => boolean) | null;
+    cancel?: ((view: EditorView, signal: AbortSignal) => boolean | Promise<boolean>) | null;
+    defaultKeymap?: boolean;
+}
+declare function pointing(config?: PointingConfig): Extension;
+declare function pointCue(): Extension;
+declare const dropDanglingPrefix: StateCommand;
+declare const finishReference: StateCommand;
+declare const openPickList: StateCommand;
+interface PointOptions {
+    toSheet?: 1 | -1;
+    pastData?: boolean;
+}
+declare function movePointer(step: GridStep, options?: PointOptions): StateCommand;
+declare function movePointerToSheet(direction: 1 | -1, options?: {
+    extend?: boolean;
+}): StateCommand;
+declare const pointWholeColumns: StateCommand;
+declare const pointWholeRows: StateCommand;
+declare function movePointerHome(step?: Pick<GridStep, "extend" | "jump">): StateCommand;
+interface ClickOptions {
+    extend?: boolean;
+    add?: boolean;
+    sheet?: string | null;
+    sheetTo?: string | null;
+    table?: string | null;
+    kind?: "columns" | "rows";
+}
+declare function clickCell(cell: CellPosition, options?: ClickOptions): Command;
+declare function commitFormulaWith(step: Partial<CommitStep>): Command;
+declare const commitFormula: Command;
+declare function commitFormulaOnArrow(step: CommitStep): Command;
+declare const cancelFormula: Command;
+declare const cursorFormulaStart: StateCommand;
+declare const ignoreWhilePointing: StateCommand;
+declare const ignoreWhileEditing: StateCommand;
+declare const leaveFirstParameter: StateCommand;
+declare const selectFirstCompletion: Command;
+declare const selectLastCompletion: Command;
+declare const selectPreviousCompletion: Command;
+declare const insertNewlineInEntry: StateCommand;
+declare const toggleFormulaMode: StateCommand;
+declare const toggleFormulaModeAndPoint: StateCommand;
+declare function moveReference(state: EditorState, reference: FormulaReference, range: CellRange): TransactionSpec | null;
+declare const cycleAbsolute: StateCommand;
+declare const cycleAbsoluteAndSelect: StateCommand;
+declare const excelKeymap: readonly KeyBinding[];
+declare const googleSheetsKeymap: readonly KeyBinding[];
+declare const numbersKeymap: readonly KeyBinding[];
+declare const entryHistoryKeymap: readonly KeyBinding[];
+declare const setFormulaModeEffect: _codemirror_state.StateEffectType<SettableMode>;
+declare function currentPointer(state: EditorState): Pointer | null;
+declare function pointerSheet(state: EditorState): string | null;
+declare function formulaMode(state: EditorState): FormulaMode | null;
+declare function needsFormulaRefresh(update: ViewUpdate): boolean;
+declare const toggleSignatureHelp: StateCommand;
+declare function closedFormula(state: EditorState): string;
+declare function spreadsheetLinter(): LintSource;
+interface FormulaProblem {
+    from: number;
+    to: number;
+    kind: "syntax" | "unfinished" | "unsupported" | "unknownFunction";
+    phrase: string;
+    argument: string | null;
+}
+declare function dialectLacks(node: SyntaxNodeRef, read: (from: number, to: number) => string, config: FormulaConfig): boolean;
+declare function lintFormula(tree: Tree, text: string, config?: FormulaConfig): FormulaProblem[];
+declare function inDeadReference(node: SyntaxNode): boolean;
+declare function translateFormula(text: string, dialect: FormulaConfig, options?: {
+    toEnglish?: boolean;
+}): string;
+declare function translateName(name: string, dialect: FormulaConfig, options?: {
+    toEnglish?: boolean;
+}): string;
+declare function mirrorFormula(other: () => EditorView | null, options?: {
+    sharedEffects?: (tr: Transaction) => readonly StateEffect<unknown>[];
+}): (trs: readonly Transaction[], view: EditorView) => void;
+declare function sharedHistory(owner: () => EditorView | null): Extension;
+declare function ifOperand(source: CompletionSource): CompletionSource;
+interface SpreadsheetConfig {
+    dialect?: SpreadsheetDialect;
+}
+declare function spreadsheet(config?: SpreadsheetConfig): LanguageSupport;
+declare function formulaContext(context: FormulaContext): Extension;
+declare function renderBracketMatch(match: MatchResult, state: EditorState): readonly Range<Decoration>[];
+export { Excel, GoogleSheets, Numbers, SpreadsheetDialect, cancelFormula, clickCell, closedFormula, commitFormula, commitFormulaOnArrow, commitFormulaWith, currentPointer, cursorFormulaStart, cycleAbsolute, cycleAbsoluteAndSelect, dialectLacks, dropDanglingPrefix, entryHistoryKeymap, excelKeymap, finishReference, formulaContext, formulaMode, formulaReferences, googleSheetsKeymap, ifOperand, ignoreWhileEditing, ignoreWhilePointing, inDeadReference, insertNewlineInEntry, leaveFirstParameter, lintFormula, mirrorFormula, movePointer, movePointerHome, movePointerToSheet, moveReference, needsFormulaRefresh, numbersKeymap, openPickList, parseReference, pointCue, pointWholeColumns, pointWholeRows, pointerSheet, pointing, referenceColor, referenceHighlighting, renderBracketMatch, selectFirstCompletion, selectLastCompletion, selectPreviousCompletion, setFormulaModeEffect, sharedHistory, spreadsheet, spreadsheetLanguage, spreadsheetLinter, toggleFormulaMode, toggleFormulaModeAndPoint, toggleSignatureHelp, translateFormula, translateName };
+export type { CellRange, CommitStep, FormulaContext, FormulaMode, FormulaProblem, FormulaReference, FunctionSpec, GridStep, NameSpec, ParameterSpec, ParsedReference, Pointer, PointerMove, PointerTarget, SettableMode, SpreadsheetDialectSpec, TableSpec };

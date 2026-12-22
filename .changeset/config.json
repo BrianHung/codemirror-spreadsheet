@@ -1,0 +1,13 @@
+{
+  "$schema": "https://unpkg.com/@changesets/config@3.1.1/schema.json",
+  "baseBranch": "main",
+  "access": "public",
+  "ignore": ["demo"],
+  "privatePackages": false,
+  "fixed": [["codemirror-spreadsheet", "lezer-spreadsheet"]],
+  "linked": [],
+  "updateInternalDependencies": "patch",
+  "commit": false,
+  "format": false,
+  "changelog": false
+}

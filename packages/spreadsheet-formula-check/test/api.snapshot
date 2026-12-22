@@ -1,0 +1,39 @@
+// Runtime exports
+analyzeFormula
+checkFormula
+checkWorkbook
+
+import { FormulaProblem } from "codemirror-spreadsheet";
+import { FormulaConfig } from "lezer-spreadsheet";
+interface Problem {
+    from: number;
+    to: number;
+    kind: FormulaProblem["kind"];
+    message: string;
+}
+interface CheckOptions {
+    app?: "excel" | "googleSheets" | "numbers";
+    format?: "typed" | "xlsx";
+    dialect?: Omit<FormulaConfig, "top">;
+}
+declare function checkFormula(formula: string, options?: CheckOptions): Problem[];
+interface CellProblems {
+    sheet: string;
+    cell: string;
+    formula: string;
+    problems: readonly Problem[];
+}
+interface WorkbookOptions {
+    app?: CheckOptions["app"];
+}
+declare function checkWorkbook(bytes: Uint8Array, options?: WorkbookOptions): CellProblems[];
+interface FormulaAnalysis {
+    functions: readonly string[];
+    references: readonly string[];
+    constants: readonly string[];
+    functionDepth: number;
+    problems: readonly Problem[];
+}
+declare function analyzeFormula(formula: string, options?: CheckOptions): FormulaAnalysis;
+export { analyzeFormula, checkFormula, checkWorkbook };
+export type { CellProblems, CheckOptions, FormulaAnalysis, Problem, WorkbookOptions };

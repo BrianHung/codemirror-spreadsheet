@@ -1,0 +1,184 @@
+// Based on the grammar of Aivaloglou, Hoepelman and Hermans, "A grammar for spreadsheet
+// formulas evaluated on two large datasets", SCAM 2015: https://doi.org/10.1109/SCAM.2015.7335408
+
+// As in Table II of the paper, every operator is left-associative, including
+// `^`, and unary minus binds tighter than `^`.
+@precedence {
+  call,
+  field @left,
+
+  parenRef,
+
+  spill @left,
+  range @left,
+  intersect @left,
+
+  prefix,
+  percent @left,
+  exp @left,
+  times @left,
+  plus @left,
+  concat @left,
+  compare @left
+}
+
+// The default top: a formula, or text that does not start like one.
+@top CellContent { (formula | Text)? }
+
+// A formula, with or without its `=`, as a file stores it.
+@top Formula { formula? }
+
+formula { "=" expression | expression | ArrayFormula }
+
+ArrayFormula { arrayFormulaStart "=" expression "}" }
+
+expression[@isGroup=Expression] {
+  Number | String | Boolean | Error | ArrayConstant |
+  reference | ReservedName |
+  FunctionCall | CallExpression | FieldAccess |
+  UnaryExpression | PercentExpression | BinaryExpression | ParenthesizedExpression
+}
+
+ParenthesizedExpression { "(" expression ")" }
+
+FunctionCall { (Function | UserFunction) ArgList | lambdaFunction LambdaArgList }
+
+// A call of what an expression gives, as in `LAMBDA(x, x + 1)(2)`, apart from a call of a named function.
+CallExpression {
+  (FunctionCall | RefFunctionCall | CallExpression | FieldAccess |
+   ParenthesizedExpression | ParenthesizedReference)
+  !call ArgList
+}
+
+FieldAccess { expression !field fieldDot (FieldName | specifierOpen bracketedFieldName "]") }
+
+ArgList { args<expression> }
+
+LambdaArgList[@name=ArgList] { args<expression | OptionalParameter> }
+
+args<argument> { "(" argument? (separator argument?)* ")" }
+
+separator { Separator | semicolonSeparator }
+
+UnaryExpression { !prefix (ArithOp<"+" | "-"> | "@") expression }
+
+PercentExpression { expression !percent "%" }
+
+// A run of operators of one precedence is one node, read left to right, so that a long sum nests
+// no deeper than the precedences do: the parser cuts a long left-nested chain short.
+BinaryExpression {
+  expression (!exp ArithOp<"^"> expression)+ |
+  expression (!times ArithOp<"*" | "/"> expression)+ |
+  expression (!plus ArithOp<"+" | "-"> expression)+ |
+  expression (!concat ConcatOp expression)+ |
+  expression (!compare CompareOp expression)+
+}
+
+reference[@isGroup=Reference] {
+  referenceItem |
+  QualifiedReference | DynamicDataExchange |
+  RangeReference | IntersectionReference | UnionReference | SpillReference | ParenthesizedReference |
+  RefFunctionCall |
+  StructuredReference
+}
+
+referenceItem { Cell | Column | Row | ColumnRange | RowRange | Name | RefError }
+
+ColumnRange { columnStart (":" | TrimRangeOp) Column }
+
+RowRange { rowStart (":" | TrimRangeOp) Row }
+
+QualifiedReference {
+  sheetPrefix (referenceItem | ReservedName | FunctionCall | RefFunctionCall | StructuredReference) |
+  tablePrefix referenceItem
+}
+
+tablePrefix { (prefixSheetName tableSeparator)? prefixTableName tableSeparator }
+
+// A deleted sheet is the error that stands for it, as `#REF!` in `#REF!A1` and `[1]#REF!A1`.
+sheetPrefix {
+  (File? sheets<SheetName> | File | "'" (quotedFile? sheets<quotedSheetName> | quotedFile) "'") "!" |
+  File? RefError
+}
+
+sheets<name> { name | SheetRange<name> }
+
+SheetRange<name> { name ":" name }
+
+DynamicDataExchange { File "!" DdeTopic }
+
+// Keep binary ranges for the usual case. A long left spine continues as a
+// repetition, which Lezer can balance without reducing the entire prefix again.
+RangeReference {
+  expression !range (":" | TrimRangeOp) expression (rangeTail (":" | TrimRangeOp) expression)*
+}
+
+IntersectionReference { expression (!intersect intersectionOp expression)+ }
+
+// A union of what is no reference, as `(1,2)`, is for a linter to judge.
+UnionReference { "(" expression (separator expression)+ ")" }
+
+SpillReference { expression !spill spillOp }
+
+ParenthesizedReference { "(" reference !parenRef ")" }
+
+// A call of a function that returns a reference, such as `INDEX`, is a reference, as in
+// `INDEX(A1:C3,1):B2`.
+RefFunctionCall { RefFunction ArgList }
+
+StructuredReference { TableName? specifierOpen tableSpecifier? "]" }
+
+tableSpecifier {
+  SpecialItem | ColumnName |
+  thisRowShorthand (ColumnName | columns)? |
+  (item<SpecialItem> | columns) (Separator (item<SpecialItem> | columns))*
+}
+
+item<content> { "[" content "]" }
+
+columns { item<ColumnName> | ColumnNameRange }
+
+ColumnNameRange { item<ColumnName> (":" item<ColumnName>)+ }
+
+// An array's rows have no node, so that each nested array adds only one level to the tree.
+ArrayConstant { "{" expression ((arrayColSep | arrayRowSep) expression)* "}" }
+
+@skip { space }
+
+@context trackTokens from "./tokens"
+
+@external tokens quotedSheet from "./tokens" { quotedFile[@name=File], quotedSheetName[@name=SheetName] }
+
+@external tokens specifierContent from "./tokens" {
+  ColumnName, bracketedFieldName[@name=FieldName], SpecialItem, thisRowShorthand[@name=SpecialItem]
+}
+
+@external tokens ddeTopic from "./tokens" { DdeTopic }
+
+@external tokens tokens from "./tokens" {
+  Text,
+  prefixSheetName[@name=SheetName], prefixTableName[@name=TableName], tableSeparator[@name="::"],
+  space, Separator, semicolonSeparator[@name=Separator], arrayColSep[@name=Separator],
+  arrayRowSep[@name=RowSeparator],
+  arrayFormulaStart[@name="{", closedBy="}"], intersectionOp, rangeTail, TrimRangeOp, fieldDot[@name="."],
+  Number, Boolean, Error, Cell, Column, columnStart[@name=Column], Row, rowStart[@name=Row], RefError, Name,
+  ReservedName, Function, lambdaFunction[@name=Function], UserFunction, RefFunction, OptionalParameter,
+  SheetName, File, TableName, specifierOpen[@name="[", closedBy="]"], FieldName, spillOp[@name="#"]
+}
+
+@tokens {
+  String[isolate] { '"' (!["] | '""')* '"'? }
+
+  CompareOp { "<" | ">" | "<=" | ">=" | "<>" | "=" }
+
+  ArithOp<symbol> { symbol }
+
+  ConcatOp { "&" }
+
+  "("[@export=parenL] ")" "{"[@export=braceL] "}" "["[closedBy="]"] "]"[openedBy="["]
+  "=" "!"[@export=bang] ":"[@export=colon] "'"[@export=quote] "%" "@"
+}
+
+@external propSource spreadsheetHighlight from "./highlight"
+
+@detectDelim

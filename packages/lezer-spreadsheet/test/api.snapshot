@@ -1,0 +1,94 @@
+// Runtime exports
+columnLetters
+commaDecimalSeparators
+defaultDialect
+englishLocale
+englishName
+excelDialect
+foldName
+formatEnd
+googleSheetsDialect
+newFunctionPrefix
+numbersDialect
+parseEnd
+parser
+parserConfig
+r1c1Shaped
+resolveDialect
+specialItems
+spellings
+translator
+writtenAlone
+
+import { LRParser, ParserConfig } from "@lezer/lr";
+interface Dialect {
+    decimalSeparator: "." | ",";
+    argumentSeparator: string;
+    arrayRowSeparator: string;
+    arrayColumnSeparator: string;
+    booleans: readonly string[];
+    errors: readonly string[];
+    refErrors: readonly string[];
+    refFunctions: readonly string[];
+    builtInFunctions: readonly string[] | null;
+    translations: Readonly<Record<string, string>>;
+    maxRows: number;
+    maxColumns: number;
+    openRanges: boolean;
+    referenceOperators: boolean;
+    sheetRanges: boolean;
+    fieldAccess: boolean;
+    arrayFormulas: boolean;
+    externalReferences: boolean;
+    tableShorthand: boolean;
+    optionalParameters: boolean;
+    arrayExpressions: boolean;
+    semicolonArguments: boolean;
+    tablePrefixes: boolean;
+}
+interface FormulaConfig extends Partial<Dialect> {
+    functions?: readonly {
+        name: string;
+        userDefined?: boolean;
+    }[];
+    top?: "CellContent" | "Formula";
+    referenceStyle?: "A1" | "R1C1";
+}
+interface CellPosition {
+    row: number;
+    column: number;
+}
+interface ReferenceNotation extends Pick<FormulaConfig, "referenceStyle" | "maxRows" | "maxColumns" | "tablePrefixes"> {
+    origin?: CellPosition;
+}
+declare function resolveDialect(config: FormulaConfig, base?: Dialect): Dialect;
+declare const newFunctionPrefix: RegExp;
+declare const specialItems: readonly string[];
+type Translator = (name: string, toEnglish?: boolean) => string;
+declare function translator(dialect: FormulaConfig): Translator;
+declare function englishName(name: string, translate: Translator): string;
+declare function spellings(list: readonly string[], translate: Translator): Set<string>;
+declare const defaultDialect: Dialect;
+declare const excelDialect: Dialect;
+declare const googleSheetsDialect: Dialect;
+declare const numbersDialect: Dialect;
+declare const commaDecimalSeparators: Pick<Dialect, "decimalSeparator" | "argumentSeparator" | "arrayRowSeparator" | "arrayColumnSeparator">;
+declare const englishLocale: Pick<Dialect, "translations" | "decimalSeparator" | "argumentSeparator" | "arrayRowSeparator" | "arrayColumnSeparator">;
+declare const parser: LRParser;
+declare function parserConfig(config: FormulaConfig): ParserConfig;
+declare function foldName(text: string): string;
+interface AxisPosition {
+    index: number;
+    absolute: boolean;
+}
+declare function r1c1Shaped(node: string, text: string): boolean;
+declare function columnLetters(column: number): string;
+declare function writtenAlone(axis: "row" | "column", notation: ReferenceNotation): boolean;
+interface ReferenceEnd {
+    row: AxisPosition | null;
+    column: AxisPosition | null;
+}
+declare function parseEnd(text: string, notation?: ReferenceNotation): ReferenceEnd | null;
+declare function formatEnd({ row, column }: ReferenceEnd, notation?: ReferenceNotation): string;
+export { columnLetters, commaDecimalSeparators, defaultDialect, englishLocale, englishName, excelDialect, foldName, formatEnd, googleSheetsDialect, newFunctionPrefix, numbersDialect, parseEnd, parser, parserConfig, r1c1Shaped, resolveDialect, specialItems, spellings, translator, writtenAlone };
+export type { AxisPosition, CellPosition, Dialect, FormulaConfig, ReferenceEnd, ReferenceNotation, Translator };

@@ -1,0 +1,61 @@
+# A cell's content is a formula where it starts with = {"top": "CellContent"}
+
+=A1
+
+==>
+
+CellContent(Cell)
+
+# An empty cell {"top": "CellContent"}
+
+==>
+
+CellContent
+
+# A formula may start with + or - {"top": "CellContent"}
+
++A1
+
+==>
+
+CellContent(UnaryExpression(ArithOp,Cell))
+
+# A formula may start with @ {"top": "CellContent"}
+
+@A1
+
+==>
+
+CellContent(UnaryExpression(Cell))
+
+# An array formula starts with a brace and = {"top": "CellContent"}
+
+{=SUM(A1)}
+
+==>
+
+CellContent(ArrayFormula(FunctionCall(Function,ArgList(Cell))))
+
+# Text that starts like no formula is text {"top": "CellContent"}
+
+SUM(A1)
+
+==>
+
+CellContent(Text)
+
+# A brace that no = follows starts no formula {"top": "CellContent"}
+
+{ A1 = 1
+
+==>
+
+CellContent(Text)
+
+# A formula without its =, as a file stores it
+
+SUM(A1:B2)
+
+==>
+
+Formula(FunctionCall(Function,ArgList(RangeReference(Cell,Cell))))
